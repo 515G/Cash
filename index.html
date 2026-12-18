@@ -2,296 +2,324 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="theme-color" content="#0b0d12">
+<meta name="theme-color" content="#0a0e17">
 <title>سجل الديون</title>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-:root {
-  --bg:#0b0d12; --surface:#13161f; --surface2:#1a1e2b; --border:#252a3a;
-  --green:#00d97e; --red:#ff4d6d; --gold:#f5c842; --blue:#3d8bff; --purple:#a855f7;
-  --text:#e8eaf0; --muted:#636b85; --dim:#8b92a8;
-  --r:16px; --rs:10px;
+:root{
+  --bg:#0a0e17; --surface:#121826; --surface2:#1a2234; --border:#26304a;
+  --green:#2ee6a6; --red:#ff5d7a; --gold:#ffc857; --blue:#5b9dff;
+  --text:#eef1f8; --muted:#6f7a96; --dim:#9aa4bf;
+  --r:20px; --rs:14px;
 }
-*{margin:0;padding:0;box-sizing:border-box;}
-body{background:var(--bg);color:var(--text);font-family:'Cairo','Tajawal',sans-serif;min-height:100vh;overflow-x:hidden;}
-body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 60% 40% at 80% 10%,rgba(61,139,255,0.06),transparent 60%),radial-gradient(ellipse 50% 50% at 10% 80%,rgba(168,85,247,0.05),transparent 60%);pointer-events:none;z-index:0;}
-.wrap{position:relative;z-index:1;max-width:660px;margin:0 auto;padding:20px 16px 80px;}
-.header{text-align:center;padding:6px 0 20px;}
-.hicon{width:56px;height:56px;background:linear-gradient(135deg,#1a1e2b,#12141c);border:1.5px solid rgba(61,139,255,0.3);border-radius:18px;display:flex;align-items:center;justify-content:center;margin:0 auto 12px;font-size:24px;box-shadow:0 0 24px rgba(61,139,255,0.2);}
-.header h1{font-family:'Tajawal';font-size:22px;font-weight:800;background:linear-gradient(135deg,#fff 30%,#a0a8c0);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
-.header p{font-size:12px;color:var(--muted);margin-top:3px;font-weight:300;}
-.kdash{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;}
-.kcard{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:18px 14px;text-align:center;}
-.kicon{font-size:22px;margin-bottom:8px;}
-.kval{font-family:'Tajawal';font-size:22px;font-weight:800;direction:ltr;}
-.kval.c-blue{color:var(--blue);}
-.kval.c-gold{color:var(--gold);}
-.kval.c-green{color:var(--green);}
-.kval.c-text{color:var(--text);}
-.klabel{font-size:11.5px;color:var(--muted);margin-top:5px;font-weight:500;}
-.perf{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:16px;margin-bottom:14px;}
-.perf-title{font-size:12px;color:var(--muted);font-weight:600;margin-bottom:12px;}
-.perf-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
-.perf-item{text-align:center;padding:10px 6px;}
-.perf-icon{font-size:18px;margin-bottom:4px;}
-.perf-val{font-family:'Tajawal';font-size:18px;font-weight:800;color:var(--blue);direction:ltr;}
-.perf-lbl{font-size:11px;color:var(--muted);margin-top:3px;}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'Tajawal',sans-serif;min-height:100vh;overflow-x:hidden;}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 70% 40% at 90% 0%,rgba(91,157,255,.12),transparent 60%),radial-gradient(ellipse 60% 40% at 0% 100%,rgba(46,230,166,.08),transparent 60%);pointer-events:none;z-index:0;}
+button{font-family:inherit;}
+button:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-offset:2px;}
+.wrap{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top)) 16px 120px;}
+
+/* splash */
+#splash{position:fixed;inset:0;background:var(--bg);z-index:500;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;transition:opacity .3s;}
+#splash.hide{opacity:0;pointer-events:none;}
+.spin{width:34px;height:34px;border:3px solid var(--border);border-top-color:var(--blue);border-radius:50%;animation:sp .8s linear infinite;}
+@keyframes sp{to{transform:rotate(360deg);}}
+
+/* shared */
+.hicon{width:60px;height:60px;background:linear-gradient(135deg,#1d2740,#121826);border:1px solid rgba(91,157,255,.35);border-radius:20px;display:flex;align-items:center;justify-content:center;margin:0 auto 12px;font-size:26px;box-shadow:0 8px 30px rgba(91,157,255,.18);}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);}
 .panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:18px;margin-bottom:14px;}
-.ptitle{font-size:13px;font-weight:600;color:var(--muted);margin-bottom:14px;display:flex;align-items:center;gap:7px;}
-.trow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:13px;}
-.tbtn{background:var(--surface2);border:1.5px solid var(--border);border-radius:var(--rs);padding:11px 8px;cursor:pointer;font-family:'Cairo';font-size:13px;font-weight:600;color:var(--dim);transition:all 0.2s;display:flex;align-items:center;justify-content:center;gap:6px;}
-.tbtn.inc.on{background:rgba(0,217,126,0.1);border-color:var(--green);color:var(--green);}
-.tbtn.exp.on{background:rgba(255,77,109,0.1);border-color:var(--red);color:var(--red);}
-.ig{margin-bottom:11px;}
-.ig label{display:block;font-size:11px;font-weight:600;color:var(--muted);margin-bottom:5px;}
-.ifield{width:100%;background:var(--surface2);border:1.5px solid var(--border);border-radius:var(--rs);padding:11px 14px;color:var(--text);font-family:'Cairo';font-size:15px;font-weight:500;outline:none;transition:border-color 0.2s;direction:rtl;}
-.ifield::placeholder{color:var(--muted);font-weight:300;}
-.ifield:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(61,139,255,0.1);}
-input[type=number].ifield{direction:ltr;text-align:right;}
-input[type=tel].ifield{direction:ltr;text-align:right;}
-.phonerow{display:flex;gap:8px;}
-.phonerow .ifield{flex:1;}
+.ptitle{font-size:14px;font-weight:700;color:var(--dim);margin-bottom:14px;}
+.actitle{font-size:20px;font-weight:800;margin-bottom:14px;}
+.ig{margin-bottom:12px;}
+.ig label{display:block;font-size:12px;font-weight:500;color:var(--muted);margin-bottom:6px;}
+.ifield{width:100%;background:var(--surface2);border:1.5px solid var(--border);border-radius:var(--rs);padding:13px 15px;color:var(--text);font-family:inherit;font-size:15px;font-weight:500;outline:none;transition:border-color .2s,box-shadow .2s;direction:rtl;}
+.ifield::placeholder{color:var(--muted);font-weight:400;}
+.ifield:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(91,157,255,.15);}
+input[type=number].ifield,input[type=tel].ifield,input[type=email].ifield,input[type=password].ifield{direction:ltr;text-align:right;}
+.row{display:flex;gap:8px;}
+.row .ifield{flex:1;}
+.bsub{width:100%;padding:14px;border:none;border-radius:var(--rs);font-family:inherit;font-size:15px;font-weight:700;cursor:pointer;transition:transform .15s,opacity .2s;}
+.bsub:active{transform:scale(.98);}
+.bsub:disabled{opacity:.6;}
+.bim{background:linear-gradient(135deg,#2ee6a6,#19b983);color:#03281c;}
+.bgh{background:var(--surface2);color:var(--text);border:1.5px solid var(--border);}
+.linkbtn{background:none;border:none;color:var(--blue);font-size:12.5px;font-weight:600;cursor:pointer;padding:6px;}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--surface2);border:1px solid var(--border);border-radius:var(--rs);padding:4px;margin-bottom:16px;}
+.seg button{background:none;border:none;border-radius:11px;padding:10px;font-size:13.5px;font-weight:700;color:var(--muted);cursor:pointer;transition:all .2s;}
+.seg button.on{background:var(--surface);color:var(--text);box-shadow:0 2px 10px rgba(0,0,0,.35);}
 .bpick{background:var(--surface2);border:1.5px solid var(--border);border-radius:var(--rs);padding:0 15px;color:var(--dim);font-size:18px;cursor:pointer;flex-shrink:0;}
-.bpick:hover{border-color:var(--blue);color:var(--blue);}
-.bsub{width:100%;padding:13px;border:none;border-radius:var(--rs);font-family:'Cairo';font-size:15px;font-weight:700;cursor:pointer;transition:all 0.2s;}
-.bsub:active{transform:scale(0.98);}
-.bim{background:linear-gradient(135deg,#00d97e,#00b868);color:#002a18;}
-.bem{background:linear-gradient(135deg,#ff4d6d,#d93354);color:#1a0008;}
-.custqty{display:flex;flex-direction:column;gap:6px;flex-shrink:0;}
-.qbtn{width:28px;height:28px;border-radius:8px;border:1.5px solid;font-size:16px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;line-height:1;}
-.qbtn.plus{background:rgba(0,217,126,0.1);border-color:var(--green);color:var(--green);}
-.qbtn.plus:hover{background:rgba(0,217,126,0.2);}
-.qbtn.minus{background:rgba(255,77,109,0.1);border-color:var(--red);color:var(--red);}
-.qbtn.minus:hover{background:rgba(255,77,109,0.2);}
+.eye{position:absolute;left:10px;top:50%;transform:translateY(-50%);background:none;border:none;font-size:16px;cursor:pointer;color:var(--muted);padding:6px;}
+.empty{text-align:center;padding:36px 20px;color:var(--muted);list-style:none;}
+.empty .ei{font-size:34px;margin-bottom:8px;opacity:.45;}
+.empty p{font-size:13px;}
+.authmsg{font-size:12.5px;margin-bottom:10px;min-height:16px;line-height:1.5;}
+
+/* home */
+.header{padding:2px 2px 16px;display:flex;align-items:center;gap:12px;}
+.header .hicon{margin:0;width:46px;height:46px;font-size:20px;border-radius:16px;}
+.header h1{font-size:19px;font-weight:800;}
+.header p{font-size:12px;color:var(--muted);margin-top:2px;}
+.hero{position:relative;overflow:hidden;border-radius:26px;padding:22px 20px;margin-bottom:12px;background:linear-gradient(135deg,#1c2f63 0%,#143c4a 60%,#0f4a43 100%);border:1px solid rgba(91,157,255,.3);box-shadow:0 14px 40px rgba(0,0,0,.35);}
+.hero::after{content:'';position:absolute;width:180px;height:180px;border-radius:50%;background:rgba(46,230,166,.12);top:-70px;left:-50px;}
+.hero .l{font-size:13px;color:#b9c6e6;font-weight:500;position:relative;}
+.hero .v{font-size:38px;font-weight:800;direction:ltr;text-align:right;margin:4px 0 12px;position:relative;letter-spacing:-.5px;}
+.hero .s{display:flex;gap:18px;font-size:12px;color:#b9c6e6;position:relative;}
+.hero .s b{color:#fff;font-weight:700;}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;}
+.stat{padding:14px;}
+.stat .t{font-size:11.5px;color:var(--muted);font-weight:500;display:flex;align-items:center;gap:5px;}
+.stat .n{font-size:19px;font-weight:800;margin-top:6px;direction:ltr;text-align:right;}
+.c-green{color:var(--green);} .c-gold{color:var(--gold);} .c-blue{color:var(--blue);} .c-red{color:var(--red);}
+.sect{font-size:13px;font-weight:700;color:var(--dim);margin:16px 4px 10px;display:flex;justify-content:space-between;align-items:center;}
+.sect button{background:none;border:none;color:var(--blue);font-size:12px;font-weight:600;cursor:pointer;}
+.lrow{display:flex;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid var(--border);}
+.lrow:last-child{border-bottom:none;}
+.lrow .m{flex:1;min-width:0;}
+.lrow .a{font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.lrow .b{font-size:11px;color:var(--muted);margin-top:2px;}
+.lrow .x{font-size:14px;font-weight:800;direction:ltr;flex-shrink:0;}
+.av{width:40px;height:40px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;flex-shrink:0;color:#fff;}
+.dot{width:34px;height:34px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;}
+.dot.add{background:rgba(255,200,87,.12);} .dot.pay{background:rgba(46,230,166,.12);}
+
+/* customers */
 .custlist{list-style:none;}
-.custrow{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:13px 15px;margin-bottom:9px;cursor:pointer;transition:border-color 0.2s;}
-.custrow:active{border-color:var(--blue);}
-.custavatar{width:38px;height:38px;border-radius:50%;background:var(--surface2);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;}
+.custrow{display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:12px 14px;margin-bottom:10px;cursor:pointer;transition:border-color .2s,transform .15s;}
+.custrow:active{transform:scale(.99);border-color:var(--blue);}
 .custinfo{flex:1;min-width:0;}
-.custname{font-size:14px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.custsub{font-size:11px;color:var(--muted);margin-top:2px;}
-.custamt{font-family:'Tajawal';font-size:17px;font-weight:800;color:var(--green);direction:ltr;flex-shrink:0;}
+.custname{font-size:15px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.custsub{font-size:11.5px;color:var(--muted);margin-top:2px;}
+.custamt{font-size:16px;font-weight:800;direction:ltr;flex-shrink:0;}
+.custqty{display:flex;flex-direction:column;gap:6px;flex-shrink:0;}
+.qbtn{width:30px;height:30px;border-radius:10px;border:1.5px solid;font-size:17px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;line-height:1;}
+.qbtn.plus{background:rgba(255,200,87,.1);border-color:rgba(255,200,87,.5);color:var(--gold);}
+.qbtn.minus{background:rgba(46,230,166,.1);border-color:rgba(46,230,166,.5);color:var(--green);}
+
+/* customer sheet */
 .cmoverlay{position:fixed;inset:0;background:var(--bg);z-index:150;display:none;overflow-y:auto;}
-.cmoverlay.show{display:block;}
-.cmhead{display:flex;align-items:center;gap:10px;padding:16px;border-bottom:1px solid var(--border);position:sticky;top:0;background:var(--bg);z-index:5;}
-.cmback{background:var(--surface2);border:1px solid var(--border);border-radius:10px;width:36px;height:36px;display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--text);cursor:pointer;flex-shrink:0;}
+.cmoverlay.show{display:block;animation:up .25s ease;}
+@keyframes up{from{transform:translateY(24px);opacity:0;}to{transform:none;opacity:1;}}
+.cmhead{display:flex;align-items:center;gap:12px;padding:calc(14px + env(safe-area-inset-top)) 16px 14px;border-bottom:1px solid var(--border);position:sticky;top:0;background:rgba(10,14,23,.92);backdrop-filter:blur(12px);z-index:5;}
+.cmback{background:var(--surface2);border:1px solid var(--border);border-radius:12px;width:38px;height:38px;display:flex;align-items:center;justify-content:center;font-size:17px;color:var(--text);cursor:pointer;flex-shrink:0;}
 .cmtitle{flex:1;min-width:0;}
-.cmname{font-size:16px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.cmphone{font-size:11px;color:var(--muted);direction:ltr;text-align:right;}
-.cmbody{padding:16px;max-width:660px;margin:0 auto;}
-.cmtotal{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:20px;text-align:center;margin-bottom:14px;}
-.cmtotal .v{font-family:'Tajawal';font-size:30px;font-weight:800;color:var(--green);direction:ltr;}
-.cmtotal .l{font-size:12px;color:var(--muted);margin-top:4px;}
-.cmactions{display:flex;gap:8px;margin-bottom:16px;}
+.cmname{font-size:17px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.cmphone{font-size:11.5px;color:var(--muted);direction:ltr;text-align:right;}
+.cmbody{padding:16px 16px 40px;max-width:560px;margin:0 auto;}
+.cmtotal{border-radius:22px;padding:22px;text-align:center;margin-bottom:14px;background:linear-gradient(135deg,#1c2f63,#143c4a);border:1px solid rgba(91,157,255,.3);}
+.cmtotal .v{font-size:32px;font-weight:800;direction:ltr;}
+.cmtotal .l{font-size:12px;color:#b9c6e6;margin-top:4px;}
+.cbtn{width:100%;padding:13px;border-radius:var(--rs);font-size:13.5px;font-weight:700;cursor:pointer;border:1px solid var(--border);background:var(--surface2);color:var(--dim);}
+.cmactions{display:flex;gap:8px;margin-bottom:10px;}
 .cmitem{background:var(--surface);border:1px solid var(--border);border-radius:var(--rs);padding:12px 14px;margin-bottom:8px;display:flex;align-items:center;gap:10px;}
 .cmitem .d{flex:1;min-width:0;}
-.cmitem .dd{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.cmitem .dt{font-size:11px;color:var(--muted);margin-top:2px;direction:ltr;text-align:right;}
-.cmitem .da{font-family:'Tajawal';font-size:14.5px;font-weight:800;color:var(--green);direction:ltr;flex-shrink:0;}
-.cmitem.paiditem{opacity:0.5;}
-.cmitem .ib{background:none;border:none;color:var(--muted);cursor:pointer;padding:5px;border-radius:7px;font-size:13px;flex-shrink:0;}
-.cmitem .ib.pay:hover{background:rgba(0,217,126,0.1);color:var(--green);}
-.cmitem .ib.del:hover{background:rgba(255,77,109,0.1);color:var(--red);}
-.cmsectitle{font-size:12px;color:var(--muted);font-weight:600;margin:14px 0 8px;}
-.actitle{font-size:15px;font-weight:800;margin-bottom:12px;}
-.searchbar{margin-bottom:14px;}
-.empty{text-align:center;padding:40px 24px;color:var(--muted);}
-.empty .ei{font-size:36px;margin-bottom:10px;opacity:0.4;}
-.empty p{font-size:13px;font-weight:300;}
-.mo{position:fixed;inset:0;background:rgba(0,0,0,0.7);backdrop-filter:blur(6px);z-index:250;display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity 0.2s;}
-.mo.show{opacity:1;pointer-events:all;}
-.mdl{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:24px 20px;max-width:300px;width:100%;text-align:center;transform:scale(0.95);transition:transform 0.2s;}
-.mo.show .mdl{transform:scale(1);}
-.mi{font-size:32px;margin-bottom:11px;}
-.mdl h3{font-size:16px;font-weight:700;margin-bottom:6px;}
-.mdl p{font-size:13px;color:var(--muted);font-weight:300;line-height:1.6;margin-bottom:18px;}
-.mbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
-.bcnl{background:var(--surface2);border:1.5px solid var(--border);border-radius:var(--rs);padding:10px;font-family:'Cairo';font-size:13px;font-weight:600;color:var(--dim);cursor:pointer;}
-.bcdl{background:linear-gradient(135deg,#ff4d6d,#d93354);border:none;border-radius:var(--rs);padding:10px;font-family:'Cairo';font-size:13px;font-weight:700;color:#fff;cursor:pointer;}
-.page{display:none;}
-.page.on{display:block;}
-.bottomnav{position:fixed;bottom:0;left:0;right:0;background:var(--surface);border-top:1px solid var(--border);display:none;z-index:120;padding:6px 4px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -4px 20px rgba(0,0,0,0.3);}
-.bottomnav.show{display:flex;}
-.navbtn{flex:1;background:none;border:none;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 4px;cursor:pointer;color:var(--muted);}
-.navbtn .navicon{font-size:20px;}
-.navbtn .navlbl{font-size:10.5px;font-weight:600;}
-.navbtn.on{color:var(--blue);}
+.cmitem .dd{font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.cmitem .dt{font-size:11px;color:var(--muted);margin-top:2px;}
+.cmitem .da{font-size:14.5px;font-weight:800;direction:ltr;flex-shrink:0;}
+.cmitem.paiditem{opacity:.5;}
+.cmitem .ib{background:var(--surface2);border:none;color:var(--muted);cursor:pointer;width:32px;height:32px;border-radius:10px;font-size:13px;flex-shrink:0;}
+.cmitem .ib.pay:active{background:rgba(46,230,166,.2);color:var(--green);}
+.cmitem .ib.del:active{background:rgba(255,93,122,.2);color:var(--red);}
+.cmsectitle{font-size:12.5px;color:var(--muted);font-weight:700;margin:16px 0 8px;}
 
-.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--surface2);border:1px solid var(--border);border-radius:30px;padding:9px 18px;font-size:13px;font-weight:600;color:var(--text);z-index:200;transition:transform 0.3s cubic-bezier(0.34,1.56,0.64,1);white-space:nowrap;box-shadow:0 8px 32px rgba(0,0,0,0.4);}
+/* modal */
+.mo{position:fixed;inset:0;background:rgba(0,0,0,.7);backdrop-filter:blur(6px);z-index:250;display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .2s;}
+.mo.show{opacity:1;pointer-events:all;}
+.mdl{background:var(--surface);border:1px solid var(--border);border-radius:24px;padding:24px 20px;max-width:320px;width:100%;text-align:center;transform:scale(.95);transition:transform .2s;}
+.mo.show .mdl{transform:scale(1);}
+.mi{font-size:32px;margin-bottom:10px;}
+.mdl h3{font-size:17px;font-weight:800;margin-bottom:6px;}
+.mdl p{font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:16px;}
+.mdl .ig{text-align:right;}
+.mbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.bcnl{background:var(--surface2);border:1.5px solid var(--border);border-radius:var(--rs);padding:11px;font-size:13.5px;font-weight:700;color:var(--dim);cursor:pointer;}
+.bcdl{background:linear-gradient(135deg,#ff5d7a,#d93354);border:none;border-radius:var(--rs);padding:11px;font-size:13.5px;font-weight:700;color:#fff;cursor:pointer;}
+.bcok{background:linear-gradient(135deg,#2ee6a6,#19b983);border:none;border-radius:var(--rs);padding:11px;font-size:13.5px;font-weight:800;color:#03281c;cursor:pointer;}
+
+/* pages + nav */
+.page{display:none;}
+.page.on{display:block;animation:fade .25s ease;}
+@keyframes fade{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
+.bottomnav{position:fixed;bottom:calc(10px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:calc(100% - 24px);max-width:520px;background:rgba(18,24,38,.88);backdrop-filter:blur(16px);border:1px solid var(--border);border-radius:24px;display:none;z-index:120;padding:6px;box-shadow:0 12px 36px rgba(0,0,0,.5);}
+.bottomnav.show{display:flex;}
+.navbtn{flex:1;background:none;border:none;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;cursor:pointer;color:var(--muted);border-radius:18px;transition:all .2s;}
+.navbtn .navicon{font-size:19px;}
+.navbtn .navlbl{font-size:10.5px;font-weight:700;}
+.navbtn.on{color:var(--blue);background:rgba(91,157,255,.12);}
+.toast{position:fixed;bottom:96px;left:50%;transform:translateX(-50%) translateY(120px);background:var(--surface2);border:1px solid var(--border);border-radius:30px;padding:10px 18px;font-size:13px;font-weight:700;color:var(--text);z-index:400;transition:transform .3s cubic-bezier(.34,1.56,.64,1);white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis;box-shadow:0 8px 32px rgba(0,0,0,.45);}
 .toast.show{transform:translateX(-50%) translateY(0);}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;}}
 </style>
 </head>
 <body>
 
-<div id="authScreen" style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;">
-  <div style="max-width:360px;width:100%;background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:26px 22px;">
-    <div style="text-align:center;margin-bottom:20px;">
-      <div class="hicon" style="margin:0 auto 12px;">💳</div>
-      <h1 style="font-family:'Tajawal';font-size:20px;font-weight:800;">سجل الديون</h1>
-      <p style="font-size:12px;color:var(--muted);margin-top:4px;">سجّل دخولك لمتابعة بياناتك من أي جهاز</p>
+<div id="splash"><div class="hicon">💳</div><div class="spin"></div></div>
+
+<!-- شاشة الدخول -->
+<div id="authScreen" style="min-height:100vh;display:none;align-items:center;justify-content:center;padding:20px;position:relative;z-index:1;">
+  <div class="card" style="max-width:380px;width:100%;padding:28px 22px;">
+    <div style="text-align:center;margin-bottom:22px;">
+      <div class="hicon">💳</div>
+      <h1 style="font-size:22px;font-weight:800;">سجل الديون</h1>
+      <p style="font-size:12.5px;color:var(--muted);margin-top:4px;">سجّل دخولك وتابع بياناتك من أي جهاز</p>
     </div>
-    <div class="trow" style="margin-bottom:16px;">
-      <button class="tbtn inc on" id="modeLogin" onclick="setAuthMode('login')">تسجيل الدخول</button>
-      <button class="tbtn exp" id="modeSignup" onclick="setAuthMode('signup')">حساب جديد</button>
+    <div class="seg">
+      <button class="on" id="modeLogin" onclick="setAuthMode('login')">تسجيل الدخول</button>
+      <button id="modeSignup" onclick="setAuthMode('signup')">حساب جديد</button>
     </div>
     <div class="ig">
       <label>البريد الإلكتروني</label>
-      <input class="ifield" type="email" id="authEmail" placeholder="example@email.com" style="direction:ltr;text-align:right;">
+      <input class="ifield" type="email" id="authEmail" placeholder="example@email.com" autocomplete="email">
     </div>
-    <div class="ig">
+    <div class="ig" style="position:relative;">
       <label>كلمة السر</label>
-      <input class="ifield" type="password" id="authPass" placeholder="6 أحرف على الأقل" style="direction:ltr;text-align:right;">
+      <input class="ifield" type="password" id="authPass" placeholder="6 أحرف على الأقل" autocomplete="current-password" style="padding-left:44px;">
+      <button type="button" class="eye" style="top:60%" onclick="togglePass()" aria-label="إظهار كلمة السر">👁</button>
     </div>
-    <div id="authErr" style="color:var(--red);font-size:12.5px;margin-bottom:10px;min-height:16px;line-height: 1.4;"></div>
-    <button class="bsub bim" id="authSubBtn" onclick="submitAuth()">✓ تسجيل الدخول</button>
-    <div id="authLoading" style="text-align:center;font-size:12px;color:var(--muted);margin-top:12px;display:none;">⏳ جاري التحقق...</div>
+    <div id="authErr" class="authmsg" style="color:var(--red);"></div>
+    <button class="bsub bim" id="authSubBtn" onclick="submitAuth()">تسجيل الدخول</button>
+    <div style="text-align:center;margin-top:10px;" id="forgotRow">
+      <button class="linkbtn" onclick="resetPassword()">نسيت كلمة السر؟</button>
+    </div>
   </div>
 </div>
 
 <!-- شاشة البروفايل -->
-<div id="profileScreen" style="display:none;min-height:100vh;align-items:center;justify-content:center;padding:20px;">
-  <div style="max-width:360px;width:100%;background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:26px 22px;">
+<div id="profileScreen" style="display:none;min-height:100vh;align-items:center;justify-content:center;padding:20px;position:relative;z-index:1;">
+  <div class="card" style="max-width:380px;width:100%;padding:28px 22px;">
     <div style="text-align:center;margin-bottom:20px;">
-      <div class="hicon" style="margin:0 auto 12px;">🏪</div>
-      <h1 id="profileTitle" style="font-family:'Tajawal';font-size:19px;font-weight:800;">أهلاً! خلينا نجهز محلك</h1>
-      <p style="font-size:12px;color:var(--muted);margin-top:4px;">هالمعلومات بتظهر إلك بس، تقدر تعدلها أي وقت</p>
+      <div class="hicon">🏪</div>
+      <h1 id="profileTitle" style="font-size:20px;font-weight:800;">أهلاً! خلينا نجهز محلك</h1>
+      <p style="font-size:12.5px;color:var(--muted);margin-top:4px;">هالمعلومات بتظهر إلك بس، وتقدر تعدلها أي وقت</p>
     </div>
-    <div class="ig">
-      <label>اسم المحل</label>
-      <input class="ifield" type="text" id="pfShopName" placeholder="مثال: بقالة أبو محمد" maxlength="50">
-    </div>
-    <div class="ig">
-      <label>اسم صاحب المحل</label>
-      <input class="ifield" type="text" id="pfOwnerName" placeholder="مثال: محمد أحمد" maxlength="50">
-    </div>
-    <div class="ig">
-      <label>رقم الهاتف (اختياري)</label>
-      <input class="ifield" type="tel" id="pfPhone" placeholder="07xxxxxxxx" maxlength="15" style="direction:ltr;text-align:right;">
-    </div>
-    <div id="pfErr" style="color:var(--red);font-size:12.5px;margin-bottom:10px;min-height:16px;"></div>
-    <button class="bsub bim" onclick="saveProfile()">✓ حفظ ومتابعة</button>
-    <div id="profileSkipRow" style="text-align:center;margin-top:12px;display:none;">
-      <button onclick="closeProfileScreen()" style="background:none;border:none;color:var(--muted);font-size:12px;font-weight:600;cursor:pointer;">إلغاء</button>
+    <div class="ig"><label>اسم المحل</label><input class="ifield" type="text" id="pfShopName" placeholder="مثال: بقالة أبو محمد" maxlength="50"></div>
+    <div class="ig"><label>اسم صاحب المحل</label><input class="ifield" type="text" id="pfOwnerName" placeholder="مثال: محمد أحمد" maxlength="50"></div>
+    <div class="ig"><label>رقم الهاتف (اختياري)</label><input class="ifield" type="tel" id="pfPhone" placeholder="07xxxxxxxx" maxlength="15"></div>
+    <div id="pfErr" class="authmsg" style="color:var(--red);"></div>
+    <button class="bsub bim" onclick="saveProfile()">حفظ ومتابعة</button>
+    <div id="profileSkipRow" style="text-align:center;margin-top:10px;display:none;">
+      <button class="linkbtn" style="color:var(--muted)" onclick="closeProfileScreen()">إلغاء</button>
     </div>
   </div>
 </div>
 
 <!-- شاشة الاشتراك -->
-<div id="upgradeScreen" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.75);backdrop-filter:blur(6px);z-index:300;align-items:center;justify-content:center;padding:20px;">
-  <div style="max-width:360px;width:100%;background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:26px 22px;text-align:center;">
-    <div class="hicon" style="margin:0 auto 14px;font-size:28px;">⭐</div>
-    <h1 style="font-family:'Tajawal';font-size:19px;font-weight:800;margin-bottom:8px;">خلص رصيدك المجاني</h1>
-    <p style="font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:18px;">استخدمت 50 رسالة تذكير مجانية. اشترك عشان تقدر تكمل الإرسال بدون حدود.</p>
-    <div style="background:var(--surface2);border:1px solid var(--border);border-radius:var(--rs);padding:16px;margin-bottom:14px;">
+<div id="upgradeScreen" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);backdrop-filter:blur(6px);z-index:300;align-items:center;justify-content:center;padding:20px;">
+  <div class="card" style="max-width:370px;width:100%;padding:26px 22px;text-align:center;">
+    <div class="hicon" style="font-size:28px;">⭐</div>
+    <h1 style="font-size:20px;font-weight:800;margin-bottom:8px;">خلص رصيدك المجاني</h1>
+    <p style="font-size:13px;color:var(--muted);line-height:1.8;margin-bottom:18px;">استخدمت 50 رسالة تذكير مجانية. اشترك عشان تكمل الإرسال بدون حدود.</p>
+    <div style="background:var(--surface2);border:1px solid var(--border);border-radius:var(--rs);padding:16px;margin-bottom:12px;">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
         <span style="color:var(--dim);font-size:13px;">اشتراك شهري</span>
-        <span style="font-family:'Tajawal';font-weight:800;color:var(--green);font-size:16px;">5 د.أ</span>
+        <span style="font-weight:800;color:var(--green);font-size:16px;">5 د.أ</span>
       </div>
       <div style="display:flex;justify-content:space-between;align-items:center;">
-        <span style="color:var(--dim);font-size:13px;">اشتراك سنوي <span style="color:var(--gold);font-size:10px;">(وفّر 30%)</span></span>
-        <span style="font-family:'Tajawal';font-weight:800;color:var(--gold);font-size:16px;">75 د.أ</span>
+        <span style="color:var(--dim);font-size:13px;">اشتراك سنوي <span style="color:var(--gold);font-size:10.5px;">(وفّر 30%)</span></span>
+        <span style="font-weight:800;color:var(--gold);font-size:16px;">75 د.أ</span>
       </div>
     </div>
     <div style="background:var(--surface2);border:1px solid var(--border);border-radius:var(--rs);padding:14px;margin-bottom:16px;">
-      <div style="font-size:11px;color:var(--muted);margin-bottom:4px;">حوّل قيمة الاشتراك عبر CliQ لـ:</div>
-      <div style="font-family:'Tajawal';font-size:20px;font-weight:800;color:var(--blue);direction:ltr;">OZX</div>
-      <div style="font-size:11px;color:var(--muted);margin-top:2px;">البنك العربي — Arab Bank</div>
+      <div style="font-size:11.5px;color:var(--muted);margin-bottom:4px;">حوّل قيمة الاشتراك عبر CliQ لـ:</div>
+      <div style="font-size:22px;font-weight:800;color:var(--blue);direction:ltr;">OZX</div>
+      <div style="font-size:11.5px;color:var(--muted);margin-top:2px;">البنك العربي — Arab Bank</div>
     </div>
     <button class="bsub bim" onclick="contactForSubscription()">📱 تواصل لتفعيل الاشتراك</button>
-    <button onclick="closeUpgradeScreen()" style="background:none;border:none;color:var(--muted);font-size:12px;cursor:pointer;margin-top:12px;">إغلاق</button>
+    <button class="linkbtn" style="color:var(--muted);margin-top:10px;" onclick="closeUpgradeScreen()">إغلاق</button>
   </div>
 </div>
 
 <div id="appRoot" style="display:none;">
-<div class="wrap" style="padding-bottom:90px;">
+<div class="wrap">
 
-  <!-- صفحة الرئيسية -->
+  <!-- الرئيسية -->
   <div class="page on" id="pageHome">
     <div class="header">
       <div class="hicon">💳</div>
-      <h1>سجل الديون</h1>
-      <p id="shopSubLbl">لوحة تحكم كاملة — تذكير واتساب تلقائي</p>
+      <div><h1>سجل الديون</h1><p id="shopSubLbl">لوحة التحكم</p></div>
     </div>
-    <div class="kdash">
-      <div class="kcard"><div class="kicon">💼</div><div class="kval c-blue" id="kTotalDebt">JD 0.00</div><div class="klabel">مجموع الدين</div></div>
-      <div class="kcard"><div class="kicon">👥</div><div class="kval c-text" id="kCustomers">0</div><div class="klabel">إجمالي الزبائن</div></div>
-      <div class="kcard"><div class="kicon">✅</div><div class="kval c-green" id="kCollected">JD 0.00</div><div class="klabel">المحصل هذا الشهر</div></div>
-      <div class="kcard"><div class="kicon">↗️</div><div class="kval c-gold" id="kAdded">JD 0.00</div><div class="klabel">المضاف هذا الشهر</div></div>
+    <div class="hero">
+      <div class="l">مجموع الديون المستحقة</div>
+      <div class="v" id="kTotalDebt">JD 0.00</div>
+      <div class="s"><span>الزبائن المدينون: <b id="kDebtors">0</b></span><span>إجمالي الزبائن: <b id="kCustomers">0</b></span></div>
     </div>
-    <div class="perf">
-      <div class="perf-title">مؤشرات الأداء</div>
-      <div class="perf-row">
-        <div class="perf-item"><div class="perf-icon">🔝</div><div class="perf-val" id="pMax">JD 0.00</div><div class="perf-lbl">أكبر دين على زبون</div></div>
-        <div class="perf-item"><div class="perf-icon">↩️</div><div class="perf-val" id="pAvg">JD 0.00</div><div class="perf-lbl">متوسط لكل زبون</div></div>
-      </div>
+    <div class="stats">
+      <div class="card stat"><div class="t">✅ المحصّل هذا الشهر</div><div class="n c-green" id="kCollected">JD 0.00</div></div>
+      <div class="card stat"><div class="t">↗️ المضاف هذا الشهر</div><div class="n c-gold" id="kAdded">JD 0.00</div></div>
+      <div class="card stat"><div class="t">🔝 أكبر دين على زبون</div><div class="n c-red" id="pMax">JD 0.00</div></div>
+      <div class="card stat"><div class="t">📊 متوسط لكل زبون</div><div class="n c-blue" id="pAvg">JD 0.00</div></div>
     </div>
+    <div class="sect"><span>الأكثر دَيناً</span><button onclick="switchPage('Customers')">عرض الكل</button></div>
+    <div class="card" id="topList"></div>
+    <div class="sect"><span>آخر الحركات</span></div>
+    <div class="card" id="recentList"></div>
   </div>
 
-  <!-- صفحة الزبائن -->
+  <!-- الزبائن -->
   <div class="page" id="pageCustomers">
-    <div class="actitle">👥 الزبائن</div>
-    <div class="ig searchbar"><input class="ifield" type="text" id="searchInp" placeholder="🔍 دوّر باسم الزبون..." oninput="render()"></div>
-    <ul class="custlist" id="custList"><li class="empty"><div class="ei">👥</div><p>لا يوجد زبائن بعد</p></li></ul>
+    <div class="actitle">الزبائن</div>
+    <div class="ig"><input class="ifield" type="text" id="searchInp" placeholder="🔍 دوّر باسم الزبون..." oninput="render()"></div>
+    <ul class="custlist" id="custList"></ul>
   </div>
 
-  <!-- صفحة تسجيل دين -->
+  <!-- تسجيل دين -->
   <div class="page" id="pageAddDebt">
+    <div class="actitle">تسجيل دين جديد</div>
     <div class="panel">
-      <div class="ptitle">💳 تسجيل دين جديد</div>
       <div class="ig"><label>اسم الزبون</label><input class="ifield" type="text" id="debtName" placeholder="مثال: أبو محمد" maxlength="50"></div>
       <div class="ig">
         <label>رقم الواتساب (لإرسال تذكير تلقائي)</label>
-        <div class="phonerow">
+        <div class="row">
           <input class="ifield" type="tel" id="debtPhone" placeholder="07xxxxxxxx" maxlength="15">
           <button type="button" class="bpick" onclick="pickContact()" title="اختيار من جهات الاتصال">📇</button>
         </div>
       </div>
       <div class="ig"><label>البيان / سبب الدين</label><input class="ifield" type="text" id="debtDesc" placeholder="مثال: بضاعة، سلفة..." maxlength="80"></div>
-      <div class="ig"><label>المبلغ (دينار)</label><input class="ifield" type="number" id="debtAmt" placeholder="0.000" min="0" step="0.001"></div>
-      <button class="bsub bim" id="debtSubBtn" onclick="addDebt()">✓ تسجيل الدين</button>
+      <div class="ig"><label>المبلغ (دينار)</label><input class="ifield" type="number" id="debtAmt" placeholder="0.000" min="0" step="0.001" inputmode="decimal"></div>
+      <button class="bsub bim" onclick="addDebt()">تسجيل الدين</button>
     </div>
   </div>
 
-  <!-- صفحة الإعدادات -->
+  <!-- الإعدادات -->
   <div class="page" id="pageSettings">
-    <div class="actitle">⚙️ الإعدادات</div>
+    <div class="actitle">الإعدادات</div>
     <div class="panel">
       <div class="ptitle">👤 الحساب</div>
-      <div style="font-size:12.5px;color:var(--muted);direction:ltr;text-align:right;margin-bottom:12px;" id="userEmailLbl"></div>
-      <button class="bsub" style="background:var(--surface2);color:var(--text);border:1.5px solid var(--border);margin-bottom:8px;" onclick="showProfileSetup('edit')">✏️ تعديل البروفايل</button>
-      <button class="bsub" style="background:var(--surface2);color:var(--red);border:1.5px solid var(--border);" onclick="doLogout()">⏻ تسجيل الخروج</button>
+      <div style="font-size:13px;color:var(--muted);direction:ltr;text-align:right;margin-bottom:12px;" id="userEmailLbl"></div>
+      <button class="bsub bgh" style="margin-bottom:8px;" onclick="showProfileSetup('edit')">✏️ تعديل البروفايل</button>
+      <button class="bsub bgh" style="color:var(--red);" onclick="doLogout()">⏻ تسجيل الخروج</button>
     </div>
     <div class="panel">
       <div class="ptitle">⭐ الاشتراك</div>
-      <p id="usageBadge" style="font-size:13px;color:var(--gold);font-weight:600;margin-bottom:10px;"></p>
+      <p id="usageBadge" style="font-size:13.5px;color:var(--gold);font-weight:700;margin-bottom:10px;"></p>
       <button class="bsub bim" onclick="showUpgradeScreen()">⭐ ترقية / تفعيل اشتراك</button>
     </div>
     <div class="panel">
-      <div class="ptitle">💾 نسخة احتياطية للبيانات</div>
-      <div style="display:flex;gap:8px;">
-        <button class="bsub bim" style="flex:1" onclick="exportBackup()">⬇️ تنزيل نسخة</button>
-        <button class="bsub" style="flex:1;background:var(--surface2);color:var(--text);border:1.5px solid var(--border)" onclick="document.getElementById('importFile').click()">⬆️ استعادة نسخة</button>
+      <div class="ptitle">💾 نسخة احتياطية</div>
+      <div class="row">
+        <button class="bsub bim" style="flex:1" onclick="exportBackup()">⬇️ تنزيل</button>
+        <button class="bsub bgh" style="flex:1" onclick="document.getElementById('importFile').click()">⬆️ استعادة</button>
       </div>
       <input type="file" id="importFile" accept=".json,application/json" style="display:none" onchange="importBackup(event)">
     </div>
     <div class="panel">
       <div class="ptitle">📞 الدعم</div>
-      <button class="bsub" style="background:var(--surface2);color:var(--blue);border:1.5px solid var(--border);" onclick="contactSupport()">📱 تواصل مع الدعم</button>
+      <button class="bsub bgh" style="color:var(--blue);" onclick="contactSupport()">📱 تواصل مع الدعم</button>
     </div>
-    <div class="panel">
+    <div class="panel" style="border-color:rgba(255,93,122,.4);">
       <div class="ptitle" style="color:var(--red);">⚠️ منطقة الخطر</div>
-      <button class="bsub" style="background:var(--surface2);color:var(--red);border:1.5px solid var(--red);" onclick="confirmDeleteAccount()">🗑️ حذف الحساب نهائياً</button>
+      <button class="bsub bgh" style="color:var(--red);border-color:var(--red);" onclick="confirmDeleteAccount()">🗑️ حذف الحساب نهائياً</button>
     </div>
-    <p style="text-align:center;font-size:11px;color:var(--muted);margin-top:6px;">سجل الديون — الإصدار 1.0.0</p>
+    <p style="text-align:center;font-size:11px;color:var(--muted);margin-top:6px;">سجل الديون — الإصدار 1.1.0</p>
   </div>
 
 </div>
 </div>
 
-<!-- شريط التنقل السفلي -->
 <div class="bottomnav" id="bottomNav">
   <button class="navbtn on" id="navHome" onclick="switchPage('Home')"><span class="navicon">🏠</span><span class="navlbl">الرئيسية</span></button>
   <button class="navbtn" id="navCustomers" onclick="switchPage('Customers')"><span class="navicon">👥</span><span class="navlbl">الزبائن</span></button>
@@ -299,33 +327,47 @@ input[type=tel].ifield{direction:ltr;text-align:right;}
   <button class="navbtn" id="navSettings" onclick="switchPage('Settings')"><span class="navicon">⚙️</span><span class="navlbl">الإعدادات</span></button>
 </div>
 
+<!-- صفحة الزبون -->
 <div class="cmoverlay" id="custModal">
   <div class="cmhead">
-    <div class="cmback" onclick="closeCustomer()">←</div>
+    <div class="cmback" onclick="closeCustomer()">→</div>
     <div class="cmtitle"><div class="cmname" id="cmName"></div><div class="cmphone" id="cmPhone"></div></div>
   </div>
   <div class="cmbody">
-    <div class="cmtotal"><div class="v" id="cmTotal">JD 0.00</div><div class="l">إجمالي الدين غير المسدد</div></div>
-    <button id="cmPayAllBtn" style="width:100%;padding:12px;margin-bottom:14px;background:linear-gradient(135deg,#00d97e,#00b868);border:none;border-radius:var(--rs);color:#002a18;font-size:13.5px;font-weight:800;">✅ تسديد كل الدين دفعة وحدة</button>
+    <div class="cmtotal"><div class="v" id="cmTotal">0.000 د.أ</div><div class="l">إجمالي الدين غير المسدد</div></div>
+    <button id="cmPayAllBtn" class="bsub bim" style="margin-bottom:10px;">✅ تسديد كل الدين دفعة وحدة</button>
     <div class="cmactions">
-      <button class="aabtn wa" id="cmWaBtn" style="flex:1;padding:11px;background:var(--surface2);border:1px solid var(--border);border-radius:var(--rs);color:var(--dim);font-size:12px;font-weight:700;">📱 إرسال تذكير</button>
-      <button id="cmQuickBtn" style="flex:1;text-align:center;padding:11px;background:rgba(61,139,255,0.1);border:1px solid rgba(61,139,255,0.3);border-radius:var(--rs);color:var(--blue);font-size:12px;font-weight:700;">دين جديد ⊕</button>
+      <button class="cbtn" id="cmWaBtn" style="flex:1;color:var(--green);">📱 إرسال تذكير</button>
+      <button class="cbtn" id="cmQuickBtn" style="flex:1;color:var(--blue);">➕ دين جديد</button>
     </div>
-    <button id="cmPrintBtn" style="width:100%;padding:11px;margin-bottom:14px;background:rgba(245,200,66,0.1);border:1px solid rgba(245,200,66,0.3);border-radius:var(--rs);color:var(--gold);font-size:12.5px;font-weight:700;">🖨️ طباعة / حفظ فاتورة PDF</button>
+    <button class="cbtn" id="cmPrintBtn" style="margin-bottom:6px;color:var(--gold);">🖨️ طباعة / حفظ فاتورة PDF</button>
     <div class="cmsectitle">الديون غير المسددة</div>
     <div id="cmUnpaidList"></div>
     <div class="cmsectitle" id="cmPaidTitle" style="display:none;">الديون المسددة سابقاً</div>
     <div id="cmPaidList"></div>
-    <button style="width:100%;margin-top:20px;padding:12px;background:var(--surface2);border:1px solid var(--border);border-radius:var(--rs);color:var(--red);font-size:13px;font-weight:700;" onclick="deleteCustomer(openCustKey)">🗑️ حذف الزبون بالكامل</button>
+    <button class="cbtn" style="margin-top:22px;color:var(--red);" onclick="deleteCustomer(openCustKey)">🗑️ حذف الزبون بالكامل</button>
   </div>
 </div>
 
+<!-- تأكيد -->
 <div class="mo" id="modal">
   <div class="mdl">
     <div class="mi" id="mIcon">⚠️</div>
     <h3 id="mTitle"></h3>
     <p id="mMsg"></p>
     <div class="mbtns"><button class="bcnl" onclick="closeMo()">إلغاء</button><button class="bcdl" id="mConfirm">تأكيد</button></div>
+  </div>
+</div>
+
+<!-- زيادة / تخفيض -->
+<div class="mo" id="adjModal">
+  <div class="mdl">
+    <div class="mi" id="adjIcon">➕</div>
+    <h3 id="adjTitle"></h3>
+    <p id="adjSub" style="margin-bottom:12px;"></p>
+    <div class="ig"><label>المبلغ (دينار)</label><input class="ifield" type="number" id="adjAmt" placeholder="0.000" min="0" step="0.001" inputmode="decimal"></div>
+    <div class="ig"><label>السبب (اختياري)</label><input class="ifield" type="text" id="adjReason" maxlength="80"></div>
+    <div class="mbtns"><button class="bcnl" onclick="closeAdj()">إلغاء</button><button class="bcok" onclick="submitAdj()">حفظ</button></div>
   </div>
 </div>
 
@@ -348,80 +390,108 @@ firebase.initializeApp(firebaseConfig);
 const fbAuth = firebase.auth();
 const fbDb = firebase.firestore();
 let currentUser = null, cloudSyncTimer = null, suppressPush = false;
-let authMode = 'login';
+let authMode = 'login', authBusy = false;
+let userProfile = null, profileMode = 'create';
+let usageInfo = {msgCount:0, subscribed:false, subExpiry:''};
+const $ = id => document.getElementById(id);
 
+function setAuthMsg(msg, ok) {
+  const el = $('authErr');
+  el.style.color = ok ? 'var(--green)' : 'var(--red)';
+  el.textContent = msg || '';
+}
+function setBusy(b) {
+  authBusy = b;
+  const btn = $('authSubBtn');
+  btn.disabled = b;
+  btn.textContent = b ? '⏳ لحظة...' : (authMode==='login' ? 'تسجيل الدخول' : 'إنشاء حساب');
+}
 function setAuthMode(m) {
   authMode = m;
-  document.getElementById('modeLogin').classList.toggle('on', m==='login');
-  document.getElementById('modeSignup').classList.toggle('on', m==='signup');
-  document.getElementById('authSubBtn').textContent = m==='login' ? '✓ تسجيل الدخول' : '✓ إنشاء حساب';
-  document.getElementById('authErr').style.color = 'var(--red)';
-  document.getElementById('authErr').textContent = '';
+  $('modeLogin').classList.toggle('on', m==='login');
+  $('modeSignup').classList.toggle('on', m==='signup');
+  $('forgotRow').style.display = m==='login' ? 'block' : 'none';
+  $('authPass').autocomplete = m==='login' ? 'current-password' : 'new-password';
+  setAuthMsg('');
+  setBusy(false);
+}
+function togglePass() {
+  const p = $('authPass');
+  p.type = p.type==='password' ? 'text' : 'password';
 }
 
 function authErrMsg(err) {
   const map = {
-    'auth/email-already-in-use':'هاد الإيميل مسجل عندنا أصلاً، جرب "تسجيل الدخول"',
+    'auth/email-already-in-use':'هاد الإيميل مسجل أصلاً، جرب "تسجيل الدخول"',
     'auth/invalid-email':'صيغة الإيميل مش صحيحة',
     'auth/weak-password':'كلمة السر لازم تكون 6 أحرف أو أكتر',
     'auth/user-not-found':'ما في حساب مسجل بهاد الإيميل',
     'auth/wrong-password':'كلمة السر غلط',
     'auth/invalid-credential':'الإيميل أو كلمة السر غلط',
-    'auth/too-many-requests':'محاولات كتيرة غلط، جرب بعد شوي',
-    'auth/unauthorized-continue-uri':'رابط المتابعة غير مصرح (Authorized domains)'
+    'auth/too-many-requests':'محاولات كتيرة، جرب بعد شوي',
+    'auth/network-request-failed':'ما في اتصال بالإنترنت، تأكد من الشبكة',
+    'auth/unauthorized-continue-uri':'الدومين غير مصرح (Authorized domains)'
   };
-  return map[err.code] || ('صار خطأ: ' + err.code + ' — ' + err.message);
+  return map[err.code] || ('صار خطأ: ' + (err.code || '') + ' — ' + (err.message || ''));
 }
 
 function submitAuth() {
-  const email = document.getElementById('authEmail').value.trim();
-  const pass = document.getElementById('authPass').value;
-  document.getElementById('authErr').style.color = 'var(--red)';
-  document.getElementById('authErr').textContent = '';
-  if (!email || !pass) { document.getElementById('authErr').textContent = 'عبي الإيميل وكلمة السر'; return; }
-  document.getElementById('authLoading').style.display = 'block';
-  const done = () => document.getElementById('authLoading').style.display = 'none';
+  if (authBusy) return;
+  const email = $('authEmail').value.trim();
+  const pass = $('authPass').value;
+  setAuthMsg('');
+  if (!email || !pass) { setAuthMsg('عبي الإيميل وكلمة السر'); return; }
+  setBusy(true);
 
   if (authMode === 'login') {
     fbAuth.signInWithEmailAndPassword(email, pass)
-      .then((userCredential) => {
-        done();
-        if (!userCredential.user.emailVerified) {
-          fbAuth.signOut();
-          document.getElementById('authErr').textContent = '⚠️ يرجى تفعيل حسابك أولاً! تفقد بريدك الإلكتروني واضغط على رابط التفعيل المرسل إليك.';
+      .then(cred => {
+        if (!cred.user.emailVerified) {
+          return cred.user.sendEmailVerification().catch(()=>{}).then(()=>{
+            fbAuth.signOut();
+            setBusy(false);
+            setAuthMsg('⚠️ حسابك مش مفعّل. بعتنا رابط تفعيل جديد لإيميلك (شيك على السبام كمان)، فعّله وارجع سجّل دخول.');
+          });
         }
+        setBusy(false);
       })
-      .catch(err => { done(); document.getElementById('authErr').textContent = authErrMsg(err); });
+      .catch(err => { setBusy(false); setAuthMsg(authErrMsg(err)); });
   } else {
     fbAuth.createUserWithEmailAndPassword(email, pass)
-      .then((userCredential) => {
-        userCredential.user.sendEmailVerification()
-          .then(() => {
-            done();
-            fbAuth.signOut();
-            toast('✉️ تم إرسال رابط التفعيل لبريدك الإلكتروني!');
-            document.getElementById('authErr').style.color = 'var(--green)';
-            document.getElementById('authErr').textContent = '✅ تم إنشاء الحساب! تفقد بريدك الإلكتروني الآن (والسبام) واضغط على رابط التفعيل ثم عد لتسجيل الدخول.';
-          })
-          .catch(err => {
-            done();
-            document.getElementById('authErr').textContent = 'خطأ في إرسال إيميل التحقق: ' + authErrMsg(err);
-          });
-      })
-      .catch(err => { done(); document.getElementById('authErr').textContent = authErrMsg(err); });
+      .then(cred => cred.user.sendEmailVerification().then(()=>{
+        fbAuth.signOut();
+        setBusy(false);
+        setMode_afterSignup();
+      }))
+      .catch(err => { setBusy(false); setAuthMsg(authErrMsg(err)); });
   }
+}
+function setMode_afterSignup() {
+  setAuthMode('login');
+  setAuthMsg('✅ تم إنشاء الحساب! فعّل الرابط اللي وصلك على الإيميل (شيك السبام) وبعدها سجّل دخول.', true);
+  toast('✉️ تم إرسال رابط التفعيل');
+}
+
+function resetPassword() {
+  const email = $('authEmail').value.trim();
+  if (!email) { setAuthMsg('اكتب إيميلك فوق أول، وبعدها اضغط "نسيت كلمة السر"'); return; }
+  fbAuth.sendPasswordResetEmail(email)
+    .then(()=> setAuthMsg('✅ بعتنا رابط إعادة تعيين كلمة السر لإيميلك.', true))
+    .catch(err => setAuthMsg(authErrMsg(err)));
 }
 
 function switchPage(name) {
   ['Home','Customers','AddDebt','Settings'].forEach(p=>{
-    document.getElementById('page'+p).classList.toggle('on', p===name);
-    document.getElementById('nav'+p).classList.toggle('on', p===name);
+    $('page'+p).classList.toggle('on', p===name);
+    $('nav'+p).classList.toggle('on', p===name);
   });
+  window.scrollTo({top:0});
+  render();
 }
 
 function setAppVisible(visible) {
-  document.getElementById('appRoot').style.display = visible ? 'block' : 'none';
-  document.getElementById('bottomNav').classList.toggle('show', visible);
+  $('appRoot').style.display = visible ? 'block' : 'none';
+  $('bottomNav').classList.toggle('show', visible);
 }
 
 function contactSupport() {
@@ -430,31 +500,23 @@ function contactSupport() {
 }
 
 function confirmDeleteAccount() {
-  openMo('🗑️','حذف الحساب نهائياً','هل أنت متأكد؟ رح ينحذف حسابك وكل بياناتك (الزبائن والديون) نهائياً من السحابة. ما في رجعة!',()=>{
-    doDeleteAccount();
-  });
+  openMo('🗑️','حذف الحساب نهائياً','هل أنت متأكد؟ رح ينحذف حسابك وكل بياناتك (الزبائن والديون) نهائياً من السحابة. ما في رجعة!',()=>{ doDeleteAccount(); });
 }
 
 function doDeleteAccount() {
   const uid = currentUser.uid;
-  fbDb.collection('backups').doc(uid).delete().then(()=>{
-    return currentUser.delete();
-  }).then(()=>{
+  fbDb.collection('backups').doc(uid).delete().then(()=> currentUser.delete()).then(()=>{
     toast('🗑 تم حذف الحساب نهائياً');
   }).catch(err=>{
     if (err.code === 'auth/requires-recent-login') {
       const pass = window.prompt('لأسباب أمان، أدخل كلمة السر مرة ثانية لتأكيد الحذف:');
       if (!pass) return;
       const cred = firebase.auth.EmailAuthProvider.credential(currentUser.email, pass);
-      currentUser.reauthenticateWithCredential(cred).then(()=>{
-        return fbDb.collection('backups').doc(uid).delete();
-      }).then(()=>{
-        return currentUser.delete();
-      }).then(()=>{
-        toast('🗑 تم حذف الحساب نهائياً');
-      }).catch(()=>{
-        toast('⚠️ ما قدرنا نأكد كلمة السر، جرب تسجل خروج ودخول وحاول تاني');
-      });
+      currentUser.reauthenticateWithCredential(cred)
+        .then(()=> fbDb.collection('backups').doc(uid).delete())
+        .then(()=> currentUser.delete())
+        .then(()=> toast('🗑 تم حذف الحساب نهائياً'))
+        .catch(()=> toast('⚠️ ما قدرنا نأكد كلمة السر، جرب تسجل خروج ودخول وحاول تاني'));
     } else {
       toast('⚠️ صار خطأ، جرب بعد شوي');
     }
@@ -462,22 +524,23 @@ function doDeleteAccount() {
 }
 
 function doLogout() {
-  openMo('👋','تسجيل الخروج','هل تريد تسجيل الخروج؟ بياناتك محفوظة بالسحابة وبترجعلك أول ما تسجل دخول تاني.',()=>{
-    fbAuth.signOut();
-  });
+  openMo('👋','تسجيل الخروج','هل تريد تسجيل الخروج؟ بياناتك محفوظة بالسحابة وبترجعلك أول ما تسجل دخول تاني.',()=>{ fbAuth.signOut(); });
 }
 
-function loadFromCloud() {
-  const uid = currentUser.uid;
-  return fbDb.collection('backups').doc(uid).get().then(snap=>{
+/* تحميل كل بيانات المستخدم بقراءة وحدة */
+function loadAll() {
+  return fbDb.collection('backups').doc(currentUser.uid).get().then(snap=>{
+    const data = snap.exists ? snap.data() : {};
+    userProfile = data.profile || null;
+    usageInfo.msgCount = typeof data.msgCount==='number' ? data.msgCount : 0;
+    usageInfo.subscribed = !!data.subscribed;
+    usageInfo.subExpiry = data.subExpiry || '';
     suppressPush = true;
-    if (snap.exists && snap.data().payload) {
-      localStorage.setItem(SK, snap.data().payload);
-    } else {
-      localStorage.setItem(SK, JSON.stringify({debts:[],log:[]}));
-    }
+    localStorage.setItem(SK, data.payload ? data.payload : JSON.stringify({debts:[],log:[]}));
     suppressPush = false;
-  }).catch(err=>{ console.error(err); toast('⚠️ ما قدرنا نجيب النسخة من السحابة'); });
+    fbDb.collection('backups').doc(currentUser.uid).set({email: currentUser.email}, {merge:true}).catch(()=>{});
+    updateUsageBadge();
+  });
 }
 
 function pushToCloud() {
@@ -486,137 +549,126 @@ function pushToCloud() {
   clearTimeout(cloudSyncTimer);
   cloudSyncTimer = setTimeout(()=>{
     const raw = localStorage.getItem(SK);
-    fbDb.collection('backups').doc(uid).set({payload: raw, updatedAt: Date.now()}, {merge:true}).catch(err=>console.error(err));
+    fbDb.collection('backups').doc(uid).set({payload: raw, updatedAt: Date.now()}, {merge:true})
+      .catch(err=>{ console.error(err); toast('⚠️ ما انحفظت البيانات بالسحابة، تأكد من الإنترنت'); });
   }, 700);
-}
-
-let userProfile = null, profileMode = 'create';
-
-function loadProfile() {
-  return fbDb.collection('backups').doc(currentUser.uid).get().then(snap=>{
-    const data = snap.exists ? snap.data() : null;
-    userProfile = (data && data.profile) ? data.profile : null;
-  });
 }
 
 function applyProfileToUI() {
   if (!userProfile) return;
-  document.getElementById('shopSubLbl').textContent = '🏪 ' + userProfile.shopName + ' — 👤 ' + userProfile.ownerName;
+  $('shopSubLbl').textContent = '🏪 ' + userProfile.shopName + (userProfile.ownerName ? ' — ' + userProfile.ownerName : '');
 }
 
 function showProfileSetup(mode) {
   profileMode = mode;
-  document.getElementById('pfShopName').value = userProfile ? (userProfile.shopName||'') : '';
-  document.getElementById('pfOwnerName').value = userProfile ? (userProfile.ownerName||'') : '';
-  document.getElementById('pfPhone').value = userProfile ? (userProfile.phone||'') : '';
-  document.getElementById('pfErr').textContent = '';
-  document.getElementById('profileTitle').textContent = mode==='edit' ? 'تعديل الملف الشخصي' : 'أهلاً! خلينا نجهز محلك';
-  document.getElementById('profileSkipRow').style.display = mode==='edit' ? 'block' : 'none';
+  $('pfShopName').value = userProfile ? (userProfile.shopName||'') : '';
+  $('pfOwnerName').value = userProfile ? (userProfile.ownerName||'') : '';
+  $('pfPhone').value = userProfile ? (userProfile.phone||'') : '';
+  $('pfErr').textContent = '';
+  $('profileTitle').textContent = mode==='edit' ? 'تعديل البروفايل' : 'أهلاً! خلينا نجهز محلك';
+  $('profileSkipRow').style.display = mode==='edit' ? 'block' : 'none';
   setAppVisible(false);
-  document.getElementById('profileScreen').style.display = 'flex';
+  $('profileScreen').style.display = 'flex';
 }
-
 function closeProfileScreen() {
-  document.getElementById('profileScreen').style.display = 'none';
+  $('profileScreen').style.display = 'none';
   setAppVisible(true);
 }
-
 function saveProfile() {
-  const shopName = document.getElementById('pfShopName').value.trim();
-  const ownerName = document.getElementById('pfOwnerName').value.trim();
-  const phone = document.getElementById('pfPhone').value.trim();
-  if (!shopName || !ownerName) { document.getElementById('pfErr').textContent = 'عبي اسم المحل واسم صاحب المحل عالأقل'; return; }
+  const shopName = $('pfShopName').value.trim();
+  const ownerName = $('pfOwnerName').value.trim();
+  const phone = $('pfPhone').value.trim();
+  if (!shopName || !ownerName) { $('pfErr').textContent = 'عبي اسم المحل واسم صاحب المحل عالأقل'; return; }
   userProfile = {shopName, ownerName, phone};
   fbDb.collection('backups').doc(currentUser.uid).set({profile:userProfile}, {merge:true}).then(()=>{
     applyProfileToUI();
     closeProfileScreen();
+    render();
     toast('✅ تم حفظ البروفايل');
-  }).catch(err=>{ document.getElementById('pfErr').textContent = 'صار خطأ، جرب بعد شوي'; });
-}
-
-let usageInfo = {msgCount:0, subscribed:false, subExpiry:''};
-
-function loadUsage() {
-  return fbDb.collection('backups').doc(currentUser.uid).get().then(snap=>{
-    const data = snap.exists ? snap.data() : null;
-    usageInfo.msgCount = (data && typeof data.msgCount==='number') ? data.msgCount : 0;
-    usageInfo.subscribed = !!(data && data.subscribed);
-    usageInfo.subExpiry = (data && data.subExpiry) ? data.subExpiry : '';
-    fbDb.collection('backups').doc(currentUser.uid).set({email: currentUser.email}, {merge:true}).catch(()=>{});
-    updateUsageBadge();
-  });
+  }).catch(()=>{ $('pfErr').textContent = 'صار خطأ، جرب بعد شوي'; });
 }
 
 function hasActiveSubscription() {
   if (!usageInfo.subscribed || !usageInfo.subExpiry) return false;
-  const expiryTs = new Date(usageInfo.subExpiry + 'T23:59:59').getTime();
-  return expiryTs > Date.now();
+  return new Date(usageInfo.subExpiry + 'T23:59:59').getTime() > Date.now();
 }
-
-function canSendMessage() {
-  return hasActiveSubscription() || usageInfo.msgCount < 50;
-}
-
+function canSendMessage() { return hasActiveSubscription() || usageInfo.msgCount < 50; }
 function bumpMsgCount() {
   usageInfo.msgCount += 1;
   fbDb.collection('backups').doc(currentUser.uid).set({msgCount: usageInfo.msgCount}, {merge:true}).catch(err=>console.error(err));
   updateUsageBadge();
 }
-
 function updateUsageBadge() {
-  const el = document.getElementById('usageBadge');
+  const el = $('usageBadge');
   if (!el) return;
-  if (hasActiveSubscription()) {
-    el.textContent = '⭐ مشترك — لغاية ' + usageInfo.subExpiry;
-  } else {
-    const remaining = Math.max(0, 50 - usageInfo.msgCount);
-    el.textContent = '📩 رسائل متبقية: ' + remaining + ' / 50';
-  }
+  el.textContent = hasActiveSubscription()
+    ? '⭐ مشترك — لغاية ' + usageInfo.subExpiry
+    : '📩 رسائل متبقية: ' + Math.max(0, 50 - usageInfo.msgCount) + ' / 50';
 }
-
-function showUpgradeScreen() {
-  document.getElementById('upgradeScreen').style.display = 'flex';
-}
-function closeUpgradeScreen() {
-  document.getElementById('upgradeScreen').style.display = 'none';
-}
+function showUpgradeScreen() { $('upgradeScreen').style.display = 'flex'; }
+function closeUpgradeScreen() { $('upgradeScreen').style.display = 'none'; }
 function contactForSubscription() {
   const msg = 'مرحباً، بدي أفعل اشتراك سجل الديون.\nالإيميل: ' + (currentUser ? currentUser.email : '') + '\nعدد الرسائل المستخدمة: ' + usageInfo.msgCount;
   window.open('https://wa.me/962796073744?text=' + encodeURIComponent(msg), '_blank');
 }
 
+function hideSplash() {
+  const s = $('splash');
+  s.classList.add('hide');
+  setTimeout(()=>{ s.style.display='none'; }, 350);
+}
+
 fbAuth.onAuthStateChanged(user => {
   currentUser = user;
   if (user && user.emailVerified) {
-    document.getElementById('authScreen').style.display = 'none';
-    document.getElementById('userEmailLbl').textContent = user.email || '';
-    loadProfile().then(()=>{
-      loadUsage();
-      loadFromCloud().then(()=>{ if (typeof render==='function') render(); });
+    $('authScreen').style.display = 'none';
+    $('userEmailLbl').textContent = user.email || '';
+    loadAll().then(()=>{
+      render();
       if (!userProfile || !userProfile.shopName) {
         showProfileSetup('create');
       } else {
         applyProfileToUI();
-        document.getElementById('profileScreen').style.display = 'none';
+        $('profileScreen').style.display = 'none';
         setAppVisible(true);
       }
+      hideSplash();
+    }).catch(err=>{
+      console.error(err);
+      toast('⚠️ ما قدرنا نجيب بياناتك، تأكد من الإنترنت وأعد المحاولة');
+      hideSplash();
     });
   } else {
     clearTimeout(cloudSyncTimer);
-    document.getElementById('authScreen').style.display = 'flex';
-    document.getElementById('profileScreen').style.display = 'none';
+    suppressPush = true;
+    localStorage.removeItem(SK); // ما نخلي بيانات المستخدم السابق على الجهاز
+    suppressPush = false;
+    userProfile = null;
+    usageInfo = {msgCount:0, subscribed:false, subExpiry:''};
+    closeCustomer();
+    $('authScreen').style.display = 'flex';
+    $('profileScreen').style.display = 'none';
     setAppVisible(false);
+    switchPageQuiet('Home');
+    hideSplash();
   }
 });
 
 ['authEmail','authPass'].forEach(id=>{
-  document.getElementById(id).addEventListener('keydown', e=>{ if (e.key==='Enter') submitAuth(); });
+  $(id).addEventListener('keydown', e=>{ if (e.key==='Enter') submitAuth(); });
 });
 </script>
 
 <script>
 const SK = 'cash_store_v2';
-let pending = null, openCustKey = null;
+let pending = null, openCustKey = null, adjKey = null, adjDir = 'inc';
+
+function switchPageQuiet(name) {
+  ['Home','Customers','AddDebt','Settings'].forEach(p=>{
+    $('page'+p).classList.toggle('on', p===name);
+    $('nav'+p).classList.toggle('on', p===name);
+  });
+}
 
 function load() {
   try {
@@ -642,15 +694,11 @@ function save(d) { localStorage.setItem(SK, JSON.stringify(d)); pushToCloud(); }
 
 function exportBackup() {
   const raw = localStorage.getItem(SK) || '{"debts":[],"log":[]}';
-  const blob = new Blob([raw], {type:'application/json'});
-  const url = URL.createObjectURL(blob);
+  const url = URL.createObjectURL(new Blob([raw], {type:'application/json'}));
   const a = document.createElement('a');
-  const stamp = new Date().toISOString().slice(0,10);
   a.href = url;
-  a.download = 'نسخة-احتياطية-سجل-الديون-' + stamp + '.json';
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
+  a.download = 'نسخة-احتياطية-سجل-الديون-' + new Date().toISOString().slice(0,10) + '.json';
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
   URL.revokeObjectURL(url);
   toast('⬇️ تم تنزيل النسخة الاحتياطية');
 }
@@ -664,11 +712,7 @@ function importBackup(e) {
     try {
       data = JSON.parse(ev.target.result);
       if (!data || typeof data !== 'object') throw new Error('invalid');
-    } catch (err) {
-      toast('❌ الملف غير صالح');
-      e.target.value = '';
-      return;
-    }
+    } catch (err) { toast('❌ الملف غير صالح'); e.target.value = ''; return; }
     openMo('⚠️','استعادة نسخة احتياطية','هل تريد استبدال كل البيانات الحالية بالنسخة المستوردة؟ لا يمكن التراجع.',()=>{
       save({debts:data.debts||[], log:data.log||[]});
       render();
@@ -681,24 +725,24 @@ function importBackup(e) {
 
 function fmt(n) { return 'JD ' + n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}); }
 function fmtJD(n) { return n.toLocaleString('ar-JO',{minimumFractionDigits:3,maximumFractionDigits:3}); }
-function esc(s) { return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function esc(s) { return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function avatar(name) {
+  let h = 0;
+  for (const c of name) h = (h*31 + c.charCodeAt(0)) % 360;
+  return '<div class="av" style="background:hsl('+h+',45%,38%)">' + esc((name.trim()[0]||'؟')) + '</div>';
+}
 
 async function pickContact() {
-  if (!('contacts' in navigator) || !('ContactsManager' in window)) {
-    toast('📵 هالميزة تشتغل بس على كروم أندرويد');
-    return;
-  }
+  if (!('contacts' in navigator) || !('ContactsManager' in window)) { toast('📵 هالميزة تشتغل بس على كروم أندرويد'); return; }
   try {
     const contacts = await navigator.contacts.select(['name','tel'], {multiple:false});
     if (contacts && contacts.length) {
       const c = contacts[0];
-      if (c.name && c.name[0]) document.getElementById('debtName').value = c.name[0];
-      if (c.tel && c.tel[0]) document.getElementById('debtPhone').value = c.tel[0];
+      if (c.name && c.name[0]) $('debtName').value = c.name[0];
+      if (c.tel && c.tel[0]) $('debtPhone').value = c.tel[0];
       toast('✅ تم جلب بيانات الزبون');
     }
-  } catch (err) {
-    toast('⚠️ ما قدرنا نفتح جهات الاتصال');
-  }
+  } catch (err) { toast('⚠️ ما قدرنا نفتح جهات الاتصال'); }
 }
 
 function cleanPhone(phone) {
@@ -717,8 +761,7 @@ function buildReminderMsg(name, items) {
 }
 function waLinkFor(phone, msg) {
   const p = cleanPhone(phone);
-  if (!p) return '#';
-  return `https://wa.me/${p}?text=${encodeURIComponent(msg)}`;
+  return p ? `https://wa.me/${p}?text=${encodeURIComponent(msg)}` : '#';
 }
 function sendReminderFor(phone, name, unpaidItems) {
   if (!canSendMessage()) { showUpgradeScreen(); return; }
@@ -726,20 +769,18 @@ function sendReminderFor(phone, name, unpaidItems) {
   bumpMsgCount();
 }
 
-function unpaidOf(phoneOrName, isPhone) {
-  const d = load();
-  return d.debts.filter(x=>x.type==='lent' && !x.paid && (isPhone ? (x.phone && cleanPhone(x.phone)===phoneOrName) : (!x.phone && x.name.trim().toLowerCase()===phoneOrName)));
-}
-
 function custKeyOf(name, phone) {
   return phone ? cleanPhone(phone) : ('n:'+name.trim().toLowerCase());
 }
+function unpaidByKey(key) {
+  return load().debts.filter(x=>x.type==='lent' && !x.paid && custKeyOf(x.name,x.phone)===key);
+}
 
 function addDebt() {
-  const name  = document.getElementById('debtName').value.trim();
-  const phone = document.getElementById('debtPhone').value.trim();
-  const desc  = document.getElementById('debtDesc').value.trim();
-  const amt   = parseFloat(document.getElementById('debtAmt').value);
+  const name  = $('debtName').value.trim();
+  const phone = $('debtPhone').value.trim();
+  const desc  = $('debtDesc').value.trim();
+  const amt   = parseFloat($('debtAmt').value);
   if (!name) { toast('✏️ أدخل اسم الزبون'); return; }
   if (isNaN(amt)||amt<=0) { toast('💰 أدخل مبلغاً صحيحاً'); return; }
   const d=load(), now=new Date();
@@ -748,72 +789,65 @@ function addDebt() {
   d.debts.unshift({id:debtId,type:'lent',name,phone,desc,amount:amt,paid:false,ts:now.getTime(),date:dateStr,time:timeStr});
   d.log.unshift({id:debtId+1,action:'add',debtId,name,phone,type:'lent',desc,amount:amt,ts:now.getTime(),date:dateStr,time:timeStr});
   save(d);
-  document.getElementById('debtName').value='';
-  document.getElementById('debtPhone').value='';
-  document.getElementById('debtDesc').value='';
-  document.getElementById('debtAmt').value='';
+  ['debtName','debtPhone','debtDesc','debtAmt'].forEach(i=>$(i).value='');
   render();
-
   if (phone) {
-    const pClean = cleanPhone(phone);
-    const mine = unpaidOf(pClean, true);
-    if (mine.length) {
-      sendReminderFor(phone, name, mine);
-      toast('✅ تم تسجيل الدين وفتح واتساب');
-      return;
-    }
+    const mine = unpaidByKey(custKeyOf(name, phone));
+    if (mine.length) { sendReminderFor(phone, name, mine); toast('✅ تم تسجيل الدين وفتح واتساب'); return; }
   }
   toast('✅ تم تسجيل الدين');
 }
 
 function quickAddForCustomer(name, phone) {
   closeCustomer();
-  document.getElementById('debtName').value = name;
-  document.getElementById('debtPhone').value = phone || '';
-  document.getElementById('debtAmt').focus();
-  window.scrollTo({top:0, behavior:'smooth'});
-  toast('👆 عبّي المبلغ وسجّل دين جديد لـ '+name);
+  switchPage('AddDebt');
+  $('debtName').value = name;
+  $('debtPhone').value = phone || '';
+  $('debtAmt').focus();
+  toast('عبّي المبلغ وسجّل دين جديد لـ '+name);
+}
+
+function groupByCustomer(debts) {
+  const groups = {}, order = [];
+  debts.filter(x=>x.type==='lent').forEach(x=>{
+    const key = custKeyOf(x.name, x.phone);
+    if (!groups[key]) { groups[key] = {key, name:x.name, phone:x.phone, items:[]}; order.push(key); }
+    groups[key].items.push(x);
+    if (x.phone) groups[key].phone = x.phone;
+  });
+  return order.map(k=>groups[k]);
 }
 
 function payAllDebts(key) {
-  const d = load();
-  const groups = groupByCustomer(d.debts);
-  const g = groups.find(x=>x.key===key);
+  const g = groupByCustomer(load().debts).find(x=>x.key===key);
   if (!g) return;
   const unpaid = g.items.filter(x=>!x.paid);
   if (!unpaid.length) { toast('🎉 ما في ديون غير مسددة أصلاً'); return; }
   const total = unpaid.reduce((s,x)=>s+x.amount,0);
   openMo('✅','تسديد كل الدين','هل تم تسديد كامل دين '+g.name+' بقيمة '+fmtJD(total)+' د.أ ('+unpaid.length+' دين)؟',()=>{
-    const d2 = load();
-    const now = new Date();
+    const d2 = load(), now = new Date();
     const dateStr = now.toLocaleDateString('ar-JO'), timeStr = now.toLocaleTimeString('ar-JO',{hour:'2-digit',minute:'2-digit'});
     d2.debts.filter(x=>!x.paid && custKeyOf(x.name,x.phone)===key).forEach(x=>{
-      x.paid = true;
-      x.paidDate = dateStr;
-      x.paidTs = now.getTime();
-      d2.log.unshift({id:Date.now()+Math.floor(Math.random()*1000), action:'pay', debtId:x.id, name:x.name, phone:x.phone, type:x.type, desc:x.desc, amount:x.amount, ts:now.getTime(), date:dateStr, time:timeStr});
+      x.paid = true; x.paidDate = dateStr; x.paidTs = now.getTime();
+      d2.log.unshift({id:Date.now()+Math.floor(Math.random()*100000), action:'pay', debtId:x.id, name:x.name, phone:x.phone, type:x.type, desc:x.desc, amount:x.amount, ts:now.getTime(), date:dateStr, time:timeStr});
     });
     save(d2); render();
-    if (openCustKey) renderCustomerModal(openCustKey);
     toast('✅ تم تسديد كامل الدين');
   });
 }
 
 function payDebt(id) {
-  const d=load();
-  const deb = d.debts.find(x=>x.id===id);
+  const deb = load().debts.find(x=>x.id===id);
   if (!deb || deb.paid) return;
   openMo('✅','تسديد الدين','هل تم تسديد دين '+deb.name+' بقيمة '+fmtJD(deb.amount)+' د.أ؟',()=>{
     const d2=load();
     const deb2 = d2.debts.find(x=>x.id===id);
     if (!deb2) return;
-    deb2.paid = true;
     const now=new Date();
     const dateStr = now.toLocaleDateString('ar-JO'), timeStr = now.toLocaleTimeString('ar-JO',{hour:'2-digit',minute:'2-digit'});
-    deb2.paidDate = dateStr; deb2.paidTs = now.getTime();
+    deb2.paid = true; deb2.paidDate = dateStr; deb2.paidTs = now.getTime();
     d2.log.unshift({id:Date.now(),action:'pay',debtId:deb2.id,name:deb2.name,phone:deb2.phone,type:deb2.type,desc:deb2.desc,amount:deb2.amount,ts:now.getTime(),date:dateStr,time:timeStr});
     save(d2); render();
-    if (openCustKey) renderCustomerModal(openCustKey);
     toast('✅ تم تسديد الدين');
   });
 }
@@ -824,7 +858,6 @@ function delDebt(id) {
     d.debts=d.debts.filter(x=>x.id!==id);
     d.log=d.log.filter(x=>x.debtId!==id);
     save(d); render();
-    if (openCustKey) renderCustomerModal(openCustKey);
     toast('🗑 تم الحذف');
   });
 }
@@ -835,99 +868,106 @@ function isThisMonth(ts) {
   return n.getFullYear()===x.getFullYear() && n.getMonth()===x.getMonth();
 }
 
-function groupByCustomer(debts) {
-  const groups = {};
-  const order = [];
-  debts.filter(x=>x.type==='lent').forEach(x=>{
-    const key = custKeyOf(x.name, x.phone);
-    if (!groups[key]) { groups[key] = {key, name:x.name, phone:x.phone, items:[]}; order.push(key); }
-    groups[key].items.push(x);
-    if (x.phone) groups[key].phone = x.phone;
-  });
-  return order.map(k=>groups[k]);
-}
+function totalOf(g) { return g.items.filter(x=>!x.paid).reduce((s,x)=>s+x.amount,0); }
 
 function render() {
+  if (!currentUser) return;
   const d = load();
   const debts = d.debts, log = d.log;
-  const unpaidLent = debts.filter(x=>x.type==='lent' && !x.paid);
-  const totalDebt = unpaidLent.reduce((s,x)=>s+x.amount,0);
-  const groups = groupByCustomer(debts);
-  const custCount = groups.length;
-  const groupTotals = groups.map(g=>g.items.filter(x=>!x.paid).reduce((s,x)=>s+x.amount,0));
-  const maxDebt = groupTotals.length ? Math.max(...groupTotals) : 0;
+  const groups = groupByCustomer(debts).map(g=>({...g, total: totalOf(g), unpaidCount: g.items.filter(x=>!x.paid).length}));
+  const debtors = groups.filter(g=>g.total>0);
+  const totalDebt = groups.reduce((s,g)=>s+g.total,0);
+  const maxDebt = debtors.length ? Math.max(...debtors.map(g=>g.total)) : 0;
   const collected = log.filter(x=>x.action==='pay' && x.type==='lent' && isThisMonth(x.ts)).reduce((s,x)=>s+x.amount,0);
   const added = log.filter(x=>x.action==='add' && x.type==='lent' && isThisMonth(x.ts)).reduce((s,x)=>s+x.amount,0);
 
-  document.getElementById('kTotalDebt').textContent = fmt(totalDebt);
-  document.getElementById('kCustomers').textContent = custCount;
-  document.getElementById('kCollected').textContent = fmt(collected);
-  document.getElementById('kAdded').textContent = fmt(added);
-  document.getElementById('pMax').textContent = fmt(maxDebt);
-  document.getElementById('pAvg').textContent = fmt(custCount ? totalDebt/custCount : 0);
+  $('kTotalDebt').textContent = fmt(totalDebt);
+  $('kCustomers').textContent = groups.length;
+  $('kDebtors').textContent = debtors.length;
+  $('kCollected').textContent = fmt(collected);
+  $('kAdded').textContent = fmt(added);
+  $('pMax').textContent = fmt(maxDebt);
+  $('pAvg').textContent = fmt(debtors.length ? totalDebt/debtors.length : 0);
 
-  const q = (document.getElementById('searchInp').value||'').trim().toLowerCase();
-  let list = groups.map(g=>({...g, total: g.items.filter(x=>!x.paid).reduce((s,x)=>s+x.amount,0), unpaidCount: g.items.filter(x=>!x.paid).length}));
+  const top = [...debtors].sort((a,b)=>b.total-a.total).slice(0,3);
+  $('topList').innerHTML = top.length ? top.map(g=>`
+    <div class="lrow" style="cursor:pointer" onclick='openCustomer(${JSON.stringify(g.key)})'>
+      ${avatar(g.name)}
+      <div class="m"><div class="a">${esc(g.name)}</div><div class="b">${g.unpaidCount} دين غير مسدد</div></div>
+      <div class="x c-gold">${fmtJD(g.total)}</div>
+    </div>`).join('') : '<div class="empty"><div class="ei">🎉</div><p>ما في ديون مستحقة حالياً</p></div>';
+
+  const recent = log.filter(x=>x.type==='lent').slice(0,5);
+  $('recentList').innerHTML = recent.length ? recent.map(x=>`
+    <div class="lrow">
+      <div class="dot ${x.action==='pay'?'pay':'add'}">${x.action==='pay'?'✅':'➕'}</div>
+      <div class="m"><div class="a">${esc(x.name)}</div><div class="b">${x.action==='pay'?'تسديد / تخفيض':'دين جديد'}${x.desc?' — '+esc(x.desc):''} · ${esc(x.date)}</div></div>
+      <div class="x ${x.action==='pay'?'c-green':'c-gold'}">${x.action==='pay'?'−':'+'}${fmtJD(x.amount)}</div>
+    </div>`).join('') : '<div class="empty"><div class="ei">🧾</div><p>ما في حركات بعد. سجّل أول دين من تبويب "تسجيل دين"</p></div>';
+
+  const q = ($('searchInp').value||'').trim().toLowerCase();
+  let list = groups;
   if (q) list = list.filter(g=>g.name.toLowerCase().includes(q));
-  list.sort((a,b)=>b.total-a.total);
+  list = [...list].sort((a,b)=>b.total-a.total);
+  $('custList').innerHTML = list.length ? list.map(g=>`
+    <li class="custrow" onclick='openCustomer(${JSON.stringify(g.key)})'>
+      ${avatar(g.name)}
+      <div class="custinfo">
+        <div class="custname">${esc(g.name)}</div>
+        <div class="custsub">${g.unpaidCount ? g.unpaidCount+' دين غير مسدد' : 'كل الديون مسددة'}</div>
+      </div>
+      <div class="custamt ${g.total>0?'c-gold':'c-green'}">${fmtJD(g.total)}</div>
+      <div class="custqty">
+        <button class="qbtn plus" aria-label="زيادة" onclick='event.stopPropagation(); promptAdjust(${JSON.stringify(g.key)}, "inc")'>+</button>
+        <button class="qbtn minus" aria-label="تخفيض" onclick='event.stopPropagation(); promptAdjust(${JSON.stringify(g.key)}, "dec")'>−</button>
+      </div>
+    </li>`).join('') : '<li class="empty"><div class="ei">👥</div><p>'+(q?'ما في زبون بهالاسم':'ما في زبائن بعد، سجّل أول دين')+'</p></li>';
 
-  const ul = document.getElementById('custList');
-  if (!list.length) {
-    ul.innerHTML = '<li class="empty"><div class="ei">👥</div><p>لا يوجد زبائن مطابقين</p></li>';
-  } else {
-    ul.innerHTML = list.map(g=>`
-      <li class="custrow" onclick='openCustomer(${JSON.stringify(g.key)})'>
-        <div class="custavatar">👤</div>
-        <div class="custinfo">
-          <div class="custname">${esc(g.name)}</div>
-          <div class="custsub">${g.unpaidCount ? g.unpaidCount+' دين غير مسدد' : 'كل الديون مسددة'}</div>
-        </div>
-        <div class="custamt">${fmtJD(g.total)}</div>
-        <div class="custqty">
-          <button class="qbtn plus" onclick='event.stopPropagation(); promptAdjust(${JSON.stringify(g.key)}, "inc")'>+</button>
-          <button class="qbtn minus" onclick='event.stopPropagation(); promptAdjust(${JSON.stringify(g.key)}, "dec")'>−</button>
-        </div>
-      </li>`).join('');
-  }
   if (openCustKey) renderCustomerModal(openCustKey);
 }
 
+/* زيادة / تخفيض بنافذة بدل prompt */
 function promptAdjust(key, dir) {
-  const d = load();
-  const groups = groupByCustomer(d.debts);
-  const g = groups.find(x=>x.key===key);
+  const g = groupByCustomer(load().debts).find(x=>x.key===key);
   if (!g) return;
-  const label = dir==='inc' ? 'أدخل مبلغ الزيادة على دين '+g.name+' (دينار):' : 'أدخل مبلغ التخفيض من دين '+g.name+' (دينار):';
-  const raw = window.prompt(label, '');
-  if (raw===null) return;
-  const amt = parseFloat(raw);
+  adjKey = key; adjDir = dir;
+  $('adjIcon').textContent = dir==='inc' ? '➕' : '➖';
+  $('adjTitle').textContent = dir==='inc' ? 'زيادة على الدين' : 'تخفيض / دفعة';
+  $('adjSub').textContent = g.name;
+  $('adjReason').placeholder = dir==='inc' ? 'سبب الدين' : 'سبب التخفيض';
+  $('adjAmt').value = ''; $('adjReason').value = '';
+  $('adjModal').classList.add('show');
+  setTimeout(()=>$('adjAmt').focus(), 150);
+}
+function closeAdj() { $('adjModal').classList.remove('show'); }
+function submitAdj() {
+  const amt = parseFloat($('adjAmt').value);
   if (isNaN(amt) || amt<=0) { toast('💰 أدخل مبلغاً صحيحاً'); return; }
-  const reasonLabel = dir==='inc' ? 'سبب الدين (اختياري):' : 'سبب التخفيض (اختياري):';
-  const reasonRaw = window.prompt(reasonLabel, '');
+  const d = load();
+  const g = groupByCustomer(d.debts).find(x=>x.key===adjKey);
+  if (!g) { closeAdj(); return; }
+  const reason = $('adjReason').value.trim();
   const now = new Date();
   const dateStr = now.toLocaleDateString('ar-JO'), timeStr = now.toLocaleTimeString('ar-JO',{hour:'2-digit',minute:'2-digit'});
   const debtId = Date.now();
-  const signedAmt = dir==='inc' ? amt : -amt;
-  const desc = (reasonRaw && reasonRaw.trim()) ? reasonRaw.trim() : (dir==='inc' ? 'زيادة دين' : 'دفعة / تخفيض دين');
-  const d2 = load();
-  d2.debts.unshift({id:debtId, type:'lent', name:g.name, phone:g.phone, desc, amount:signedAmt, paid:false, isAdj:true, ts:now.getTime(), date:dateStr, time:timeStr});
-  d2.log.unshift({id:debtId+1, action: dir==='inc' ? 'add' : 'pay', debtId, name:g.name, phone:g.phone, type:'lent', desc, amount:amt, ts:now.getTime(), date:dateStr, time:timeStr});
-  save(d2);
+  const desc = reason || (adjDir==='inc' ? 'زيادة دين' : 'دفعة / تخفيض دين');
+  d.debts.unshift({id:debtId, type:'lent', name:g.name, phone:g.phone, desc, amount: adjDir==='inc' ? amt : -amt, paid:false, isAdj:true, ts:now.getTime(), date:dateStr, time:timeStr});
+  d.log.unshift({id:debtId+1, action: adjDir==='inc' ? 'add' : 'pay', debtId, name:g.name, phone:g.phone, type:'lent', desc, amount:amt, ts:now.getTime(), date:dateStr, time:timeStr});
+  save(d);
+  closeAdj();
   render();
-  toast(dir==='inc' ? '✅ تمت زيادة الدين' : '✅ تم تسجيل التخفيض');
+  toast(adjDir==='inc' ? '✅ تمت زيادة الدين' : '✅ تم تسجيل التخفيض');
 }
 
 function deleteCustomer(key) {
   if (!key) return;
-  const d = load();
-  const groups = groupByCustomer(d.debts);
-  const g = groups.find(x=>x.key===key);
+  const g = groupByCustomer(load().debts).find(x=>x.key===key);
   if (!g) return;
   openMo('🗑️','حذف الزبون بالكامل','هل تريد حذف '+g.name+' وكل ديونه نهائياً؟ ما في رجعة.',()=>{
     const d2 = load();
-    const idsToRemove = new Set(d2.debts.filter(x=>custKeyOf(x.name,x.phone)===key).map(x=>x.id));
-    d2.debts = d2.debts.filter(x=>!idsToRemove.has(x.id));
-    d2.log = d2.log.filter(x=>!idsToRemove.has(x.debtId));
+    const ids = new Set(d2.debts.filter(x=>custKeyOf(x.name,x.phone)===key).map(x=>x.id));
+    d2.debts = d2.debts.filter(x=>!ids.has(x.id));
+    d2.log = d2.log.filter(x=>!ids.has(x.debtId));
     save(d2);
     closeCustomer();
     render();
@@ -938,132 +978,109 @@ function deleteCustomer(key) {
 function openCustomer(key) {
   openCustKey = key;
   renderCustomerModal(key);
-  document.getElementById('custModal').classList.add('show');
+  $('custModal').classList.add('show');
+  $('custModal').scrollTop = 0;
 }
 function closeCustomer() {
   openCustKey = null;
-  document.getElementById('custModal').classList.remove('show');
+  $('custModal').classList.remove('show');
 }
 
 function printStatement(key) {
-  const d = load();
-  const groups = groupByCustomer(d.debts);
-  const g = groups.find(x=>x.key===key);
+  const g = groupByCustomer(load().debts).find(x=>x.key===key);
   if (!g) { toast('⚠️ ما قدرنا نجهز الفاتورة'); return; }
   const unpaid = g.items.filter(x=>!x.paid);
   const total = unpaid.reduce((s,x)=>s+x.amount,0);
-
   const shopName = (userProfile && userProfile.shopName) ? esc(userProfile.shopName) : 'سجل الديون';
   const ownerName = (userProfile && userProfile.ownerName) ? esc(userProfile.ownerName) : '';
   const dateStr = new Date().toLocaleDateString('ar-JO');
   const rowsHtml = unpaid.length ? unpaid.map(x=>
-    '<tr><td>' + esc(x.desc||'دين') + '</td><td>' + x.date + '</td><td>' + fmtJD(x.amount) + '</td></tr>'
+    '<tr><td>' + esc(x.desc||'دين') + '</td><td>' + esc(x.date) + '</td><td>' + fmtJD(x.amount) + '</td></tr>'
   ).join('') : '<tr><td colspan="3" style="text-align:center;">لا يوجد ديون غير مسددة</td></tr>';
 
-  const html = '<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8">' +
-    '<title>فاتورة — ' + esc(g.name) + '</title>' +
-    '<style>' +
-    'body{font-family:Tajawal,Cairo,Arial,sans-serif;color:#000;padding:24px;max-width:600px;margin:0 auto;}' +
+  const html = '<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><title>فاتورة — ' + esc(g.name) + '</title><style>' +
+    'body{font-family:Tajawal,Arial,sans-serif;color:#000;padding:24px;max-width:600px;margin:0 auto;}' +
     '.pv-head{text-align:center;border-bottom:2px solid #000;padding-bottom:12px;margin-bottom:14px;}' +
-    '.pv-shop{font-size:20px;font-weight:800;}' +
-    '.pv-owner{font-size:13px;color:#444;margin-top:2px;}' +
-    '.pv-title{font-size:15px;font-weight:700;margin-top:10px;}' +
-    '.pv-date{font-size:11px;color:#666;margin-top:4px;}' +
-    '.pv-cust{margin-bottom:14px;font-size:13px;}' +
-    '.pv-cust div{display:flex;justify-content:space-between;padding:3px 0;}' +
-    '.pv-cust span:first-child{color:#555;}' +
-    'table{width:100%;border-collapse:collapse;margin-bottom:14px;}' +
-    'th,td{border:1px solid #999;padding:7px 9px;font-size:12.5px;text-align:right;}' +
-    'th{background:#eee;}' +
+    '.pv-shop{font-size:20px;font-weight:800;}.pv-owner{font-size:13px;color:#444;margin-top:2px;}' +
+    '.pv-title{font-size:15px;font-weight:700;margin-top:10px;}.pv-date{font-size:11px;color:#666;margin-top:4px;}' +
+    '.pv-cust{margin-bottom:14px;font-size:13px;}.pv-cust div{display:flex;justify-content:space-between;padding:3px 0;}' +
+    '.pv-cust span:first-child{color:#555;}table{width:100%;border-collapse:collapse;margin-bottom:14px;}' +
+    'th,td{border:1px solid #999;padding:7px 9px;font-size:12.5px;text-align:right;}th{background:#eee;}' +
     '.pv-total{display:flex;justify-content:space-between;font-size:16px;font-weight:800;border-top:2px solid #000;padding-top:10px;}' +
     '.pv-footer{text-align:center;font-size:12px;color:#666;margin-top:24px;}' +
     '</style></head><body>' +
-    '<div class="pv-head">' +
-      '<div class="pv-shop">' + shopName + '</div>' +
-      '<div class="pv-owner">' + ownerName + '</div>' +
-      '<div class="pv-title">كشف حساب / فاتورة</div>' +
-      '<div class="pv-date">تاريخ الإصدار: ' + dateStr + '</div>' +
-    '</div>' +
-    '<div class="pv-cust">' +
-      '<div><span>اسم الزبون:</span><span>' + esc(g.name) + '</span></div>' +
-      '<div><span>رقم الهاتف:</span><span>' + (g.phone ? esc(g.phone) : '—') + '</span></div>' +
-    '</div>' +
+    '<div class="pv-head"><div class="pv-shop">' + shopName + '</div><div class="pv-owner">' + ownerName + '</div>' +
+    '<div class="pv-title">كشف حساب / فاتورة</div><div class="pv-date">تاريخ الإصدار: ' + dateStr + '</div></div>' +
+    '<div class="pv-cust"><div><span>اسم الزبون:</span><span>' + esc(g.name) + '</span></div>' +
+    '<div><span>رقم الهاتف:</span><span>' + (g.phone ? esc(g.phone) : '—') + '</span></div></div>' +
     '<table><thead><tr><th>البيان</th><th>التاريخ</th><th>المبلغ (د.أ)</th></tr></thead><tbody>' + rowsHtml + '</tbody></table>' +
     '<div class="pv-total"><span>الإجمالي المستحق:</span><span>' + fmtJD(total) + ' د.أ</span></div>' +
-    '<div class="pv-footer">شكراً لتعاملكم معنا</div>' +
-    '</body></html>';
+    '<div class="pv-footer">شكراً لتعاملكم معنا</div></body></html>';
 
   const w = window.open('', '_blank');
-  if (!w) { toast('⚠️ المتصفح منع فتح نافذة جديدة، اسمح بها وجرب تاني'); return; }
-  w.document.open();
-  w.document.write(html);
-  w.document.close();
+  if (!w) { toast('⚠️ المتصفح منع النافذة الجديدة، اسمح بها وجرب تاني'); return; }
+  w.document.open(); w.document.write(html); w.document.close();
   setTimeout(()=>{ w.focus(); w.print(); }, 300);
 }
 
 function renderCustomerModal(key) {
-  const d = load();
-  const groups = groupByCustomer(d.debts);
-  const g = groups.find(x=>x.key===key);
+  const g = groupByCustomer(load().debts).find(x=>x.key===key);
   if (!g) { closeCustomer(); return; }
   const unpaid = g.items.filter(x=>!x.paid);
   const paid = g.items.filter(x=>x.paid);
   const total = unpaid.reduce((s,x)=>s+x.amount,0);
 
-  document.getElementById('cmName').textContent = g.name;
-  document.getElementById('cmPhone').textContent = g.phone || 'بدون رقم واتساب';
-  document.getElementById('cmTotal').textContent = fmtJD(total) + ' د.أ';
+  $('cmName').textContent = g.name;
+  $('cmPhone').textContent = g.phone || 'بدون رقم واتساب';
+  $('cmTotal').textContent = fmtJD(total) + ' د.أ';
 
-  const waBtn = document.getElementById('cmWaBtn');
+  const waBtn = $('cmWaBtn');
   if (g.phone && unpaid.length) {
-    waBtn.style.display = 'flex';
+    waBtn.style.display = 'block';
     waBtn.onclick = () => sendReminderFor(g.phone, g.name, unpaid);
-  } else {
-    waBtn.style.display = 'none';
-  }
-  document.getElementById('cmQuickBtn').onclick = () => quickAddForCustomer(g.name, g.phone);
-  document.getElementById('cmPrintBtn').onclick = () => printStatement(g.key);
-  document.getElementById('cmPayAllBtn').onclick = () => payAllDebts(g.key);
+  } else { waBtn.style.display = 'none'; }
+  $('cmQuickBtn').onclick = () => quickAddForCustomer(g.name, g.phone);
+  $('cmPrintBtn').onclick = () => printStatement(g.key);
+  $('cmPayAllBtn').onclick = () => payAllDebts(g.key);
 
-  const unpaidHtml = unpaid.length ? unpaid.map(x=>`
+  $('cmUnpaidList').innerHTML = unpaid.length ? unpaid.map(x=>`
     <div class="cmitem">
-      <div class="d"><div class="dd">${esc(x.desc||'دين')}</div><div class="dt">${x.date} — ${x.time}</div></div>
-      <div class="da" style="color:${x.amount<0?'var(--red)':'var(--green)'}">${x.amount<0?'':'+'}${fmtJD(x.amount)}</div>
+      <div class="d"><div class="dd">${esc(x.desc||'دين')}</div><div class="dt">${esc(x.date)} — ${esc(x.time)}</div></div>
+      <div class="da" style="color:${x.amount<0?'var(--green)':'var(--gold)'}">${x.amount<0?'':'+'}${fmtJD(x.amount)}</div>
       ${x.isAdj ? '' : `<button class="ib pay" title="تسديد" onclick="payDebt(${x.id})">✓</button>`}
       <button class="ib del" title="حذف" onclick="delDebt(${x.id})">✕</button>
-    </div>`).join('') : '<p style="font-size:12px;color:var(--muted);text-align:center;padding:12px;">لا يوجد ديون غير مسددة 🎉</p>';
-  document.getElementById('cmUnpaidList').innerHTML = unpaidHtml;
+    </div>`).join('') : '<p style="font-size:13px;color:var(--muted);text-align:center;padding:14px;">لا يوجد ديون غير مسددة 🎉</p>';
 
-  document.getElementById('cmPaidTitle').style.display = paid.length ? 'block' : 'none';
-  document.getElementById('cmPaidList').innerHTML = paid.map(x=>`
+  $('cmPaidTitle').style.display = paid.length ? 'block' : 'none';
+  $('cmPaidList').innerHTML = paid.map(x=>`
     <div class="cmitem paiditem">
-      <div class="d"><div class="dd">${esc(x.desc||'دين')}</div><div class="dt">${x.paidDate||x.date} — ${x.time}</div></div>
+      <div class="d"><div class="dd">${esc(x.desc||'دين')}</div><div class="dt">${esc(x.paidDate||x.date)} — ${esc(x.time)}</div></div>
       <div class="da">${fmtJD(x.amount)}</div>
     </div>`).join('');
 }
 
 function openMo(icon,title,msg,cb) {
-  document.getElementById('mIcon').textContent=icon;
-  document.getElementById('mTitle').textContent=title;
-  document.getElementById('mMsg').textContent=msg;
+  $('mIcon').textContent=icon;
+  $('mTitle').textContent=title;
+  $('mMsg').textContent=msg;
   pending=cb;
-  document.getElementById('modal').classList.add('show');
-  document.getElementById('mConfirm').onclick=()=>{ closeMo(); pending&&pending(); };
+  $('modal').classList.add('show');
+  $('mConfirm').onclick=()=>{ closeMo(); pending&&pending(); };
 }
-function closeMo() { document.getElementById('modal').classList.remove('show'); }
-document.getElementById('modal').addEventListener('click',e=>{ if(e.target===document.getElementById('modal')) closeMo(); });
+function closeMo() { $('modal').classList.remove('show'); }
+$('modal').addEventListener('click',e=>{ if(e.target===$('modal')) closeMo(); });
+$('adjModal').addEventListener('click',e=>{ if(e.target===$('adjModal')) closeAdj(); });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ closeMo(); closeAdj(); } });
 
 let tt;
 function toast(msg) {
-  const el=document.getElementById('toast');
+  const el=$('toast');
   el.textContent=msg; el.classList.add('show');
-  clearTimeout(tt); tt=setTimeout(()=>el.classList.remove('show'),2200);
+  clearTimeout(tt); tt=setTimeout(()=>el.classList.remove('show'),2400);
 }
 
-['debtName','debtPhone','debtDesc','debtAmt'].forEach(id=>document.getElementById(id).addEventListener('keydown',e=>{ if(e.key==='Enter') addDebt(); }));
-
-render();
+['debtName','debtPhone','debtDesc','debtAmt'].forEach(id=>$(id).addEventListener('keydown',e=>{ if(e.key==='Enter') addDebt(); }));
+['adjAmt','adjReason'].forEach(id=>$(id).addEventListener('keydown',e=>{ if(e.key==='Enter') submitAdj(); }));
 </script>
-
 </body>
 </html>
