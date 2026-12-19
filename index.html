@@ -954,7 +954,7 @@ function doInstall() { if (!deferredPrompt) return; deferredPrompt.prompt(); def
 showInstallPanel();
 
 function notifUI() {
-  if (!('Notification' in window)) return;
+  if (typeof Notification === 'undefined') return;
   $('notifPanel').style.display = 'block';
   const p = Notification.permission, b = $('notifBtn');
   b.textContent = p==='granted' ? 'التنبيهات مفعّلة' : p==='denied' ? 'مرفوضة من المتصفح (غيّرها من إعدادات الموقع)' : 'تفعيل التنبيهات';
@@ -1578,7 +1578,7 @@ $('cmUnpaidList').addEventListener('click', e=>{
 
 /* ===== إشعارات الاستحقاق (عند فتح التطبيق) ===== */
 function notifyDue(force) {
-  if (!('Notification' in window) || Notification.permission !== 'granted' || !currentUser) return;
+  if (typeof Notification === 'undefined' || Notification.permission !== 'granted' || !currentUser) return;
   const today = new Date().toDateString();
   if (!force && localStorage.getItem('ds_lastnotif') === today) return;
   const gs = buildGroups(load()), late = gs.filter(g=>g.overdue && g.total>0).length, soon = gs.reduce((s,g)=>s+g.soon,0);
