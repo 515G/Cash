@@ -248,8 +248,9 @@ input[type=number].ifield,input[type=tel].ifield,input[type=email].ifield,input[
 select.ifield{background-image:none;}
 
 .page{display:none;}
-.page.on{display:block;animation:fade .35s var(--ease);}
-@keyframes fade{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
+.page.on{display:block;}
+.cas{animation:drop .6s var(--ease) var(--d,0ms) both;}
+@keyframes drop{from{opacity:0;transform:translateY(-24px) scale(.97);}to{opacity:1;transform:none;}}
 .bottomnav{position:fixed;bottom:calc(10px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:calc(100% - 24px);max-width:520px;background:var(--glass);backdrop-filter:blur(18px);border:1px solid var(--border);border-radius:26px;display:none;z-index:120;padding:6px;box-shadow:var(--shadow);}
 .bottomnav.show{display:flex;}
 .navind{position:absolute;top:6px;bottom:6px;left:0;width:0;border-radius:20px;background:color-mix(in srgb,var(--pri) 18%,transparent);transition:transform .4s var(--ease),width .4s var(--ease);}
@@ -318,10 +319,11 @@ select.ifield{background-image:none;}
       <h1 style="font-size:24px;font-weight:700;letter-spacing:-.3px;">سجل الديون</h1>
       <p style="font-size:13px;color:var(--muted);margin-top:5px;">دفترك الذكي، بين إيديك وين ما كنت</p>
     </div>
-    <button class="btn btn-g" onclick="googleSignIn()">
+    <button class="btn btn-g" id="gBtn" onclick="googleSignIn()">
       <svg class="gic" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.4-4.1 7-10.1 7-17.6z"/><path fill="#FBBC05" d="M10.5 28.7a14.5 14.5 0 0 1 0-9.4l-7.9-6.1a24 24 0 0 0 0 21.6z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>
-      المتابعة بحساب جوجل
+      <span id="gTxt">المتابعة بحساب جوجل</span>
     </button>
+    <div id="gNote" class="msg" style="display:none;margin:8px 0 0;"></div>
     <div class="or">أو بالإيميل</div>
     <div class="seg" style="margin-bottom:16px;">
       <button class="on" id="modeLogin" onclick="setAuthMode('login')">تسجيل الدخول</button>
@@ -687,16 +689,33 @@ function authErrMsg(err) {
   return map[err.code] || ('صار خطأ: ' + (err.code || '') + ' — ' + (err.message || ''));
 }
 
+const IN_APP = (/iphone|ipad|ipod/i.test(navigator.userAgent) && !/safari/i.test(navigator.userAgent)) || /; wv\)/i.test(navigator.userAgent);
+const COPY_BTN = '<br><button class="linkbtn" onclick="copyLink()">نسخ الرابط</button>';
+function copyLink() {
+  const u = location.href.split('#')[0].split('?')[0];
+  (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(()=>toast('تم نسخ الرابط، الصقه بسفاري أو كروم')).catch(()=>toast('انسخ الرابط من شريط العنوان'));
+}
+function gNote(html) { const n = $('gNote'); n.style.display = html ? 'block' : 'none'; n.style.color = 'var(--pri-t)'; n.innerHTML = html || ''; }
+let gTimer = null;
+function gBusy(b) {
+  $('gBtn').disabled = b;
+  $('gTxt').textContent = b ? 'جاري فتح جوجل...' : 'المتابعة بحساب جوجل';
+  clearTimeout(gTimer);
+  if (b) gTimer = setTimeout(()=>{ gBusy(false); gNote('ما فتحت نافذة جوجل؟ اسمح بالنوافذ المنبثقة، أو افتح الرابط من سفاري/كروم مباشرة.' + COPY_BTN); }, 20000);
+}
 function googleSignIn() {
   setAuthMsg('');
-  const p = new firebase.auth.GoogleAuthProvider();
-  fbAuth.signInWithPopup(p).catch(err=>{
-    if (err.code==='auth/popup-blocked' || err.code==='auth/operation-not-supported-in-this-environment') return fbAuth.signInWithRedirect(p);
-    if (err.code==='auth/popup-closed-by-user' || err.code==='auth/cancelled-popup-request') return;
+  if (IN_APP) { gNote('جوجل بيمنع الدخول من داخل التطبيقات (واتساب، كلود، إلخ). افتح الرابط من سفاري أو كروم.' + COPY_BTN); return; }
+  gBusy(true); gNote('');
+  fbAuth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).then(()=>gBusy(false)).catch(err=>{
+    gBusy(false);
+    const c = err.code;
+    if (c === 'auth/popup-closed-by-user' || c === 'auth/cancelled-popup-request') return;
+    if (c === 'auth/popup-blocked' || c === 'auth/operation-not-supported-in-this-environment' || c === 'auth/web-storage-unsupported') { gNote('المتصفح منع نافذة جوجل. اسمح بالنوافذ المنبثقة، أو افتح الرابط من سفاري/كروم مباشرة.' + COPY_BTN); return; }
     setAuthMsg(authErrMsg(err));
   });
 }
-fbAuth.getRedirectResult().catch(err=>setAuthMsg(authErrMsg(err)));
+if (IN_APP) gNote('أنت فاتح الصفحة من داخل تطبيق. دخول جوجل ما بيشتغل من هون، افتح الرابط من سفاري أو كروم.' + COPY_BTN);
 
 function submitAuth() {
   if (authBusy) return;
@@ -752,11 +771,13 @@ function switchPage(name) {
   switchPageQuiet(name);
   window.scrollTo({top:0});
   render();
+  if (typeof cascade === 'function') cascade($('page'+name));
 }
 function setAppVisible(visible) {
   $('appRoot').style.display = visible ? 'block' : 'none';
   $('bottomNav').classList.toggle('show', visible);
   requestAnimationFrame(positionNav);
+  if (visible) requestAnimationFrame(()=>{ if (typeof cascade === 'function') cascade(document.querySelector('.page.on')); });
 }
 window.addEventListener('resize', positionNav);
 window.addEventListener('load', positionNav);
@@ -1590,6 +1611,19 @@ function toast(msg) {
 ['debtName','debtPhone','debtDesc','debtAmt'].forEach(id=>$(id).addEventListener('keydown', e=>{ if (e.key==='Enter') addDebt(); }));
 ['adjAmt','adjReason'].forEach(id=>$(id).addEventListener('keydown', e=>{ if (e.key==='Enter') submitAdj(); }));
 $('partAmt').addEventListener('keydown', e=>{ if (e.key==='Enter') submitPart(); });
+/* ===== تتالي الواجهة: العناصر بتنزل واحد ورا الثاني عند التنقل ===== */
+function cascade(pg) {
+  if (!pg || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const els = [...pg.querySelectorAll(':scope > *:not(.stats):not(.fab), .stat, .swrap')]
+    .filter(el => el.offsetParent !== null);
+  els.forEach((el, i) => {
+    el.classList.remove('cas'); void el.offsetWidth;
+    el.style.setProperty('--d', Math.min(i, 14) * 55 + 'ms');
+    el.classList.add('cas');
+  });
+  clearTimeout(pg._ct);
+  pg._ct = setTimeout(()=>els.forEach(el=>el.classList.remove('cas')), 1800);
+}
 initReportMonths();
 </script>
 </body>
